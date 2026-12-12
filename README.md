@@ -27,7 +27,7 @@
 
 ## `01` PLAYER PROFILE
 
-<img src="./assets/profile.svg" width="100%" alt="player profile card"/>
+<img src="./assets/profile.svg" width="100%" alt="Player profile: Manikaraj Anburaj (@manikkDev), Game Dev + Full-Stack, Jr. Game Co-ordinator at SIES GST, 3x hackathon winner"/>
 
 <br/>
 

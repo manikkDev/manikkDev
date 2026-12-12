@@ -145,10 +145,10 @@ def header():
     # ---- top bar
     o.append(f'<g transform="translate({L},30)"><path d="M6 0 L12 6 L6 12 L0 6Z" fill="none" stroke="{CY}" stroke-width="1.4"/>'
              f'<circle cx="6" cy="6" r="1.6" fill="{CY}"/></g>')
-    o.append(d.t("HMono", L + 22, 40.5, 11, "MANIK.DEV", MUTED, 3))
-    o.append(d.t("HMono", L + 22 + width("HMono", "MANIK.DEV", 11, 3) + 12, 40.5, 11, "/  GAME DEV · WEB · CONTENT", DIM, 3))
+    o.append(d.t("HMono", L + 22, 41, 12.5, "MANIK.DEV", MUTED, 3))
+    o.append(d.t("HMono", L + 22 + width("HMono", "MANIK.DEV", 12.5, 3) + 12, 41, 12.5, "/  GAME DEV · WEB · CONTENT", DIM, 3))
     d.used["HMono"].update("SYNCED 0123456789 JANFEBMRPYULGOCTSVD")
-    o.append(f'<text class="HMono" x="{R}" y="40.5" font-size="11" letter-spacing="3" fill="{DIM}" text-anchor="end">{{{{SYNCED}}}}</text>')
+    o.append(f'<text class="HMono" x="{R}" y="41" font-size="12.5" letter-spacing="3" fill="{MUTED}" text-anchor="end">{{{{SYNCED}}}}</text>')
     o.append(f'<rect x="{L}" y="60" width="{R-L}" height="1" fill="url(#hair)"/>')
 
     # ---- left column
@@ -158,8 +158,8 @@ def header():
         if i:
             o.append(f'<circle cx="{x + 13:.1f}" cy="104" r="1.6" fill="{DIM}"/>')
             x += 26
-        o.append(d.t("HMono", x, 108, 12, txt, col, 4))
-        x += width("HMono", txt, 12, 4) - 4   # drop trailing letter-spacing
+        o.append(d.t("HMono", x, 108, 13.5, txt, col, 4))
+        x += width("HMono", txt, 13.5, 4) - 4   # drop trailing letter-spacing
 
     ys = (186, 186 + round(size * 1.08))
     for txt, y in zip((name1, name2), ys):
@@ -176,8 +176,8 @@ def header():
         if i:
             o.append(f'<rect x="{x + 8:.1f}" y="{ry - 8.5}" width="5" height="5" fill="{MG}" transform="rotate(45 {x + 10.5:.1f} {ry - 6})"/>')
             x += 21
-        o.append(d.t("HExo", x, ry, 15, role, "#B7CCEA", 2.8))
-        x += width("HExo", role, 15, 2.8)
+        o.append(d.t("HExo", x, ry, 16, role, "#C3D5EE", 2.4))
+        x += width("HExo", role, 16, 2.4)
     assert x < 720, x
 
     ty = ry + 42
@@ -209,7 +209,7 @@ def header():
         o.append(f'<path d="M{px + dx * 2} {py + dy * 16} V{py + dy * 2} H{px + dx * 16}" fill="none" stroke="{CY}" stroke-width="1.5" opacity=".7"/>')
     o.append(f'<g transform="translate({x0 + 24},{y0 + 21})" fill="none" stroke="{CY}" stroke-width="1.4" stroke-linejoin="round">'
              f'<path d="M1 5 L7 1 L13 5 L13 9 L7 13 L1 9Z"/><path d="M1 5 L7 9 L13 5 M7 9 V13"/></g>')
-    o.append(d.t("HMono", x0 + 46, y0 + 32, 11, "NOW BUILDING", MUTED, 2.6))
+    o.append(d.t("HMono", x0 + 46, y0 + 32.5, 12.5, "NOW BUILDING", MUTED, 2.6))
     o.append(f'<rect x="{x0 + 24}" y="{y0 + 50}" width="{cw - 48}" height="1" fill="#1D2A44"/>')
     o.append("{{NOW_CARD}}")
 
@@ -233,7 +233,7 @@ def header():
         if k:
             o.append(f'<rect x="{cx - 20:.1f}" y="{fy0 + 26}" width="1" height="36" fill="#1D2A44"/>')
         o.append(f'<g transform="translate({cx:.1f},{fy0 + 27})" stroke="{col}" color="{col}" stroke-width="1.4" opacity=".9">{icons[ic]}</g>')
-        o.append(d.t("HMono", cx + 24, fy0 + 38, 10, lab, MUTED, 2.2))
+        o.append(d.t("HMono", cx + 24, fy0 + 38, 12, lab, MUTED, 1.8))
         o.append(f'<text class="HOrbB" x="{cx + 24:.1f}" y="{fy0 + 66}" font-size="22" letter-spacing="1.5" fill="{col}">{val}</text>')
 
     o.append(f'<rect class="sweep" x="-200" y="0" width="160" height="{fy0}" fill="url(#sweepG)"/>')
@@ -296,6 +296,141 @@ def header():
     json.dump(glyphs, open(os.path.join(ROOT, ".github", "scripts", "glyphs.json"), "w", encoding="utf-8"), separators=(",", ":"))
 
 
+# ---------------------------------------------------------------- player profile
+PH = 488
+
+
+def profile():
+    d = Doc()
+    o = []
+    o.append(f'<rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{PH - 1}" rx="18" fill="url(#bg)"/>')
+    o.append('<g clip-path="url(#card)">')
+    o.append(f'<rect width="{W}" height="{PH}" fill="url(#dots)"/><rect width="{W}" height="{PH}" fill="url(#gC)"/><rect width="{W}" height="{PH}" fill="url(#gM)"/>')
+
+    # ---- column A: avatar in a hex frame
+    cx, cy, r = 216, 196, 128
+    import math
+
+    def hexpts(rad):
+        return " ".join(f"{cx + rad * math.cos(math.radians(60 * k)):.1f},{cy + rad * math.sin(math.radians(60 * k)):.1f}" for k in range(6))
+    o.append(f'<polygon points="{hexpts(r + 2)}" fill="none" stroke="{CY}" stroke-width="6" opacity=".35" filter="url(#soft)"/>')
+    o.append(f'<polygon class="flow" points="{hexpts(r + 16)}" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="18 12"/>')
+    o.append(f'<g clip-path="url(#hexClip)"><rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" fill="#0A1020"/>'
+             f'<image href="{{{{AVATAR}}}}" x="{cx - r}" y="{cy - r * .866:.1f}" width="{2 * r}" height="{2 * r}" preserveAspectRatio="xMidYMin slice"/>'
+             f'<rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" fill="url(#scan)"/>'
+             f'<rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" fill="url(#tint)"/>'
+             f'<rect class="avScan" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="26" fill="url(#avBeam)"/></g>')
+    o.append(f'<polygon points="{hexpts(r)}" fill="none" stroke="url(#ring)" stroke-width="3"/>')
+    for k in range(6):
+        vx, vy = cx + (r) * math.cos(math.radians(60 * k)), cy + r * math.sin(math.radians(60 * k))
+        col = CY if k % 2 == 0 else MG
+        o.append(f'<circle class="pulse" cx="{vx:.1f}" cy="{vy:.1f}" r="4" fill="{col}" style="animation-delay:-{k * .35:.2f}s"/>')
+    # handle pill on the bottom vertex
+    handle = "@manikkDev"
+    pw = width("HMono", handle, 15, 1) + 36
+    o.append(f'<rect x="{cx - pw / 2:.1f}" y="{cy + r * .866 - 16:.1f}" width="{pw:.1f}" height="32" rx="16" fill="#0A1020" stroke="{CY}" stroke-opacity=".6"/>')
+    o.append(d.t("HMono", cx, cy + r * .866 + 5.5, 15, handle, CY, 1, "middle"))
+
+    name = "MANIKARAJ ANBURAJ"
+    nsize = 26
+    while width("HOrb", name, nsize, 2) > 304:
+        nsize -= 0.5
+    o.append(d.t("HOrb", cx, 362, nsize, name, INK, 2, "middle"))
+    chips = [("GAME DEV", CY), ("FULL-STACK", MG), ("CREATOR", YL)]
+    cws = [width("HMono", c, 12.5, 1.6) + 20 for c, _ in chips]
+    x = cx - (sum(cws) + 8 * (len(chips) - 1)) / 2
+    for (c, col), cw in zip(chips, cws):
+        o.append(f'<rect x="{x:.1f}" y="378" width="{cw:.1f}" height="26" rx="6" fill="{col}" fill-opacity=".09" stroke="{col}" stroke-opacity=".4"/>')
+        o.append(d.t("HMono", x + 10, 395.5, 12.5, c, col, 1.6))
+        x += cw + 8
+
+    # dividers
+    for x in (400, 784):
+        o.append(f'<rect x="{x}" y="44" width="1" height="358" fill="url(#vhair)"/>')
+
+    # ---- column B: dossier
+    bx = 432
+    o.append(d.t("HMono", bx, 66, 13, "DOSSIER", MUTED, 3.5))
+    o.append(f'<rect x="{bx}" y="80" width="320" height="1" fill="#1D2A44"/>')
+    rows = [("CLASS", "Game Dev + Full-Stack"), ("ROLE", "Jr. Game Co-ordinator"), ("GUILD", "SIES GST · Navi Mumbai"),
+            ("DEGREE", "B.E. Computer Engineering"), ("TROPHIES", "3× Hackathon Winner"), ("ON GITHUB SINCE", "May 2024")]
+    for i, (lab, val) in enumerate(rows):
+        y = 110 + i * 49
+        o.append(d.t("HMono", bx, y, 12.5, lab, MUTED, 2.6))
+        col = YL if lab == "TROPHIES" else INK
+        assert width("HExo", val, 19, 0.4) <= 320, val
+        o.append(d.t("HExo", bx, y + 23, 19, val, col, 0.4))
+
+    # ---- column C: attributes
+    ax, ar = 816, 1136
+    o.append(d.t("HMono", ax, 66, 13, "ATTRIBUTES", MUTED, 3.5))
+    o.append(f'<rect x="{ax}" y="80" width="{ar - ax}" height="1" fill="#1D2A44"/>')
+    attrs = [("ROBLOX · LUAU", 90, CY), ("UNITY · C#", 85, CY), ("UNREAL · C++", 70, CY),
+             ("REACT · TYPESCRIPT", 90, MG), ("NODE · EXPRESS", 88, MG), ("VIDEO · MOTION", 87, YL)]
+    seg, gap = 24, 3
+    sw = ((ar - ax) - gap * (seg - 1)) / seg
+    for i, (lab, val, col) in enumerate(attrs):
+        y = 110 + i * 49
+        o.append(d.t("HMono", ax, y, 14, lab, "#C9D6EA", 1.4))
+        d.used["HOrbB"].update(str(val))
+        o.append(f'<text class="HOrbB" x="{ar}" y="{y + 1}" font-size="17" letter-spacing="1" fill="{col}" text-anchor="end">{val}</text>')
+        lit = round(seg * val / 100)
+        segs = "".join(f'<rect x="{ax + k * (sw + gap):.2f}" y="{y + 12}" width="{sw:.2f}" height="9" rx="1.5" fill="{col if k < lit else "#16203A"}"/>' for k in range(seg))
+        o.append(f'<g class="fill" style="animation-delay:{.15 + i * .12:.2f}s;transform-origin:{ax}px 0">{segs}</g>')
+
+    # ---- footer quote
+    fy0 = 424
+    o.append(f'<rect x="0" y="{fy0}" width="{W}" height="{PH - fy0}" fill="#070B16" fill-opacity=".92"/>')
+    o.append(f'<rect x="0" y="{fy0}" width="{W}" height="1" fill="url(#hair)"/>')
+    o.append(d.t("HMono", L, fy0 + 38, 15, ">", GR, 0))
+    quote = "I design and ship interactive systems — from gameplay loops to full-stack products."
+    o.append(d.t("HMono", L + 22, fy0 + 38, 15, quote, "#B7CCEA", 0.3))
+    o.append(f'<rect class="blink1" x="{L + 26 + width("HMono", quote, 15, 0.3):.1f}" y="{fy0 + 25}" width="8" height="16" fill="{CY}"/>')
+    o.append(f'<rect class="sweep" x="-200" y="0" width="160" height="{fy0}" fill="url(#sweepG)"/>')
+    o.append('</g>')
+    o.append(f'<rect x="{CX0 + .5}" y="1" width="{CX1 - CX0 - 1}" height="{PH - 2}" rx="17.5" fill="none" stroke="#1C2740"/>')
+    o.append(f'<rect x="{CX0 + 40}" y="0.5" width="{CX1 - CX0 - 80}" height="1.5" fill="url(#hairC)"/>')
+
+    css = d.css() + f"""
+.pulse{{animation:pulse 2.4s ease-in-out infinite}}
+.flow{{animation:flow 6s linear infinite}}
+.fill{{animation:fill 1.1s cubic-bezier(.2,.8,.2,1) both}}
+.avScan{{animation:avScan 5s ease-in-out infinite;opacity:0}}
+.blink1{{animation:blink 1s steps(1) infinite}}
+.sweep{{animation:sweep 12s ease-in-out infinite}}
+@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+@keyframes flow{{to{{stroke-dashoffset:-120}}}}
+@keyframes fill{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+@keyframes avScan{{0%{{transform:translateY(0);opacity:0}}10%{{opacity:1}}70%{{transform:translateY({2 * r - 26}px);opacity:.8}}80%,100%{{transform:translateY({2 * r - 26}px);opacity:0}}}}
+@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
+@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}
+{REDUCED}"""
+    defs = f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".18" cy=".35" r=".45"><stop offset="0" stop-color="{CY}" stop-opacity=".12"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".9" cy=".9" r=".5"><stop offset="0" stop-color="{MG}" stop-opacity=".09"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity=".12"/></pattern>
+<linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0A1020" stop-opacity="0"/><stop offset="1" stop-color="#0A1020" stop-opacity=".75"/></linearGradient>
+<linearGradient id="avBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset="1" stop-color="{CY}" stop-opacity=".12"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CY}"/><stop offset=".55" stop-color="#5B3CFF"/><stop offset="1" stop-color="{MG}"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="vhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2A44" stop-opacity="0"/><stop offset=".2" stop-color="#22324F"/><stop offset=".8" stop-color="#22324F"/><stop offset="1" stop-color="#1D2A44" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{PH - 1}" rx="18"/></clipPath>
+<clipPath id="hexClip"><polygon points="{hexpts(r)}"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+    alt = "Player profile: Manikaraj Anburaj (@manikkDev). Game Dev + Full-Stack, Jr. Game Co-ordinator at SIES GST, B.E. Computer Engineering, 3x hackathon winner."
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{PH}" viewBox="0 0 {W} {PH}" role="img" aria-label="{alt}">\n'
+           f'<title>{alt}</title>\n{defs}\n' + "\n".join(o) + "\n</svg>\n")
+    open(os.path.join(ROOT, "assets", "profile.tpl.svg"), "w", encoding="utf-8").write(svg)
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -329,6 +464,7 @@ def social(key):
 
 if __name__ == "__main__":
     header()
+    profile()
     for k in BRANDS:
         social(k)
     print("ok")

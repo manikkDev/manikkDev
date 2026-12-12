@@ -164,12 +164,12 @@ def card(d, now):
         label, col, cls = "ACTIVE", GR, "pulse"
     else:
         label, col, cls = f"IDLE · {int(hours // 24)}D", AMBER, ""
-    tw = width("HMono", label, 10.5, 2)
+    tw = width("HMono", label, 12, 1.6)
     cx1 = xr
     cx0 = cx1 - tw - 30
     o.append(f'<rect x="{cx0:.1f}" y="{y0 + 17}" width="{cx1 - cx0:.1f}" height="21" rx="10.5" fill="{col}" fill-opacity=".1" stroke="{col}" stroke-opacity=".35"/>')
     o.append(f'<circle class="{cls}" cx="{cx0 + 12:.1f}" cy="{y0 + 27.5}" r="3" fill="{col}"/>')
-    o.append(t("HMono", cx0 + 21, y0 + 31.5, 10.5, label, col, 2))
+    o.append(t("HMono", cx0 + 21, y0 + 32, 12, label, col, 1.6))
 
     # title: shrink to one line (24 -> 18px) before wrapping; a wrapped title drops the description
     title = p["title"].upper()
@@ -177,20 +177,20 @@ def card(d, now):
     while tsize > 18 and width("HExoB", title, tsize, 1) > inner:
         tsize -= 1
     tlines = [title] if width("HExoB", title, tsize, 1) <= inner else wrap2("HExoB", title, tsize, 1, inner)
-    y = y0 + 86
+    y = y0 + 84
     for line in tlines:
         o.append(t("HExoB", xl, y, tsize, line, INK, 1))
         y += tsize + 5
     engine = ENGINE.get(p["lang"], "")
     lang = p["lang"].upper()
     meta = " · ".join(dict.fromkeys(x for x in (engine, lang) if x)) or "CODE"
-    o.append(t("HMono", xl, y - 4, 10.5, meta, CY, 2.2))
+    o.append(t("HMono", xl, y - 3, 12, meta, CY, 1.8))
     if p["desc"] and len(tlines) == 1:
-        o.append(t("HMono", xl, y + 14, 11, fit("HMono", p["desc"], 11, 0.2, inner), "#7D8CA6", 0.2))
+        o.append(t("HMono", xl, y + 16, 12, fit("HMono", p["desc"], 12, 0, inner), "#93A2BC", 0))
         y += 18
 
     # language composition
-    yb = y + 18
+    yb = y + 12
     langs = p["langs"][:4] or [("CODE", 1.0)]
     x = xl
     segs = []
@@ -202,16 +202,19 @@ def card(d, now):
     lx = xl
     for i, (name, share) in enumerate(langs[:3]):
         lab = f"{name.upper()} {round(share * 100)}%"
-        o.append(f'<rect x="{lx:.1f}" y="{yb + 15}" width="6" height="6" rx="1" fill="{LANG_COLORS[i]}"/>')
-        o.append(t("HMono", lx + 11, yb + 21.5, 10, lab, MUTED, 1.4))
-        lx += 11 + width("HMono", lab, 10, 1.4) + 16
+        lw = 12 + width("HMono", lab, 11.5, 1)
+        if lx + lw > xr:
+            break
+        o.append(f'<rect x="{lx:.1f}" y="{yb + 15}" width="7" height="7" rx="1.5" fill="{LANG_COLORS[i]}"/>')
+        o.append(t("HMono", lx + 12, yb + 22.5, 11.5, lab, MUTED, 1))
+        lx += lw + 16
 
     # metrics, anchored to the card bottom
     ym = y0 + ch - 116
     half = xl + inner / 2
     o.append(f'<rect x="{xl}" y="{ym - 20}" width="{inner}" height="1" fill="#1D2A44"/>')
-    o.append(t("HMono", xl, ym, 10, "COMMITS · 7D", DIM, 2))
-    o.append(t("HMono", half, ym, 10, "LAST PUSH", DIM, 2))
+    o.append(t("HMono", xl, ym, 12, "COMMITS · 7D", MUTED, 1.6))
+    o.append(t("HMono", half, ym, 12, "LAST PUSH", MUTED, 1.6))
     c7 = "99+" if p["commits7"] >= 100 else str(p["commits7"])
     o.append(t("HOrbB", xl, ym + 24, 20, c7, CY, 1.5))
     o.append(t("HOrbB", half, ym + 24, 16, ago(pushed, now), INK, 1.2))
@@ -220,16 +223,32 @@ def card(d, now):
     others = d["projects"][1:3]
     yd = y0 + ch - 70
     o.append(f'<rect x="{xl}" y="{yd}" width="{inner}" height="1" fill="#1D2A44"/>')
-    o.append(t("HMono", xl, yd + 22, 9.5, "ALSO ACTIVE", DIM, 2))
-    nx = xl + 104
+    o.append(t("HMono", xl, yd + 22, 11.5, "ALSO", MUTED, 1.6))
+    nx = xl + 56
     for i, q in enumerate(others):
         yy = yd + 22 + i * 21
         when = ago(parse(q["pushed"]), now).replace(" DAYS AGO", "D").replace("YESTERDAY", "1D").replace("TODAY", "NOW")
-        name = fit("HExoB", q["title"].upper(), 12.5, 0.6, xr - nx - 14 - width("HMono", when, 10, 1) - 12)
+        name = fit("HExoB", q["title"].upper(), 14, 0.5, xr - nx - 14 - width("HMono", when, 12, 1) - 12)
         o.append(f'<circle cx="{nx + 3:.1f}" cy="{yy - 4}" r="3" fill="{LANG_COLORS[(i + 1) % 4]}"/>')
-        o.append(t("HExoB", nx + 13, yy, 12.5, name, "#C9D6EA", 0.6))
-        o.append(t("HMono", xr, yy, 10, when, DIM, 1, "end"))
+        o.append(t("HExoB", nx + 13, yy, 14, name, "#D3DEEF", 0.5))
+        o.append(t("HMono", xr, yy, 12, when, MUTED, 1, "end"))
     return "\n".join(o)
+
+
+def render_profile():
+    """Embeds the current GitHub avatar into the profile card (an <img> SVG can't load remote images)."""
+    import base64
+    tpl = os.path.join(ROOT, "assets", "profile.tpl.svg")
+    try:
+        url = get(f"https://api.github.com/users/{USER}")["avatar_url"]
+        req = urllib.request.Request(url + ("&" if "?" in url else "?") + "s=320", headers={"User-Agent": "profile-header"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            mime, img = r.headers.get_content_type(), r.read()
+    except Exception as e:
+        print(f"avatar fetch failed ({e}); keeping existing profile.svg")
+        return
+    svg = open(tpl, encoding="utf-8").read().replace("{{AVATAR}}", f"data:{mime};base64,{base64.b64encode(img).decode()}")
+    open(os.path.join(ROOT, "assets", "profile.svg"), "w", encoding="utf-8").write(svg)
 
 
 def main():
@@ -250,6 +269,7 @@ def main():
     assert "{{" not in svg
     open(OUT, "w", encoding="utf-8").write(svg)
     json.dump(d, open(STATE, "w", encoding="utf-8"), indent=1)
+    render_profile()
     p = d["projects"][0]
     print(f"views={d['views']} followers={d['followers']} stars={d['stars']} repos={d['repos']} "
           f"contrib={d['contrib']} now={p['name']} commits7={p['commits7']}")
