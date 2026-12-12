@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate assets/telemetry.svg + assets/contrib.svg from live GitHub data."""
+"""Generate assets/telemetry.svg (the Telemetry dashboard) from live GitHub data, into assets/telemetry.tpl.svg."""
 import json, os, sys, urllib.request, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL = os.path.join(ROOT, "assets", "telemetry.tpl.svg")
 OUT = os.path.join(ROOT, "assets", "telemetry.svg")
-OUT_CONTRIB = os.path.join(ROOT, "assets", "contrib.svg")
 SEED = os.path.join(ROOT, ".github", "scripts", "telemetry-seed.json")
 USER = "manikkDev"
 
@@ -98,190 +97,181 @@ def fetch(token):
         "since": cc["contributionYears"][-1] if cc["contributionYears"] else 2024,
     }
 
-ACCENTS = ["#00F5FF", "#FF6CF0", "#FFD700", "#39FF14", "#7B8CFF"]
-CELLCOLORS = ["#121B2C", "#0C4A57", "#0E8C9B", "#15B8CC", "#00F5FF", "#FF6CF0"]
+CY, MG, YL, GR, VI = "#00F5FF", "#FF2BF5", "#FFD23F", "#3DFF7A", "#9D7BFF"
+INK, MUTED, DIM = "#E8F1FF", "#9AA9C2", "#4C5A73"
+LANG_COL = [CY, MG, YL, GR, VI, "#FF9F43"]
+GLYPHS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glyphs.json"), encoding="utf-8"))
+W, H, X0, X1 = 1200, 470, 6, 1194
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
-def _shade(hexv, f):
-    r, g, b = int(hexv[1:3], 16), int(hexv[3:5], 16), int(hexv[5:7], 16)
-    return f"#{int(r*f):02X}{int(g*f):02X}{int(b*f):02X}"
+
+def width(fam, text, size, ls=0.0):
+    g = GLYPHS.get(fam, {})
+    return sum(g.get(c, 0.6) for c in text) * size + ls * len(text)
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def t(fam, x, y, size, text, fill, ls=0, anchor="start", extra=""):
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return f'<text class="{fam}" x="{x:.1f}" y="{y:.1f}" font-size="{size}" letter-spacing="{ls}" fill="{fill}"{a}{extra}>{esc(text)}</text>'
+
+
+def panel(x, y, w, h, col):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/>'
+            f'<rect x="{x + 18}" y="{y}" width="{w - 36}" height="1.5" fill="{col}" opacity=".7"/>')
+
+
+ICONS = {
+    "bolt": '<path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/>',
+    "commit": '<circle cx="8" cy="8" r="3" fill="none"/><path d="M1 8 H5 M11 8 H15"/>',
+    "flame": '<path d="M8 1 C9 4 13 5.5 13 10 A5 5 0 0 1 3 10 C3 7.5 4.5 6.5 5.5 5 C6 7 7 7.5 7.5 7.5 C7 5 7.5 3 8 1Z" fill="none" stroke-linejoin="round"/>',
+    "trophy": '<path d="M5 15h6M8 12v3M4.5 2h7v4a3.5 3.5 0 0 1-7 0V2zM4.5 3.5H2a2 2 0 0 0 2.5 3M11.5 3.5H14a2 2 0 0 1-2.5 3" fill="none" stroke-linecap="round"/>',
+}
+
+
+FLAME = "M30 0 C34 14 52 26 52 48 C52 66 42 80 30 80 C18 80 8 66 8 48 C8 36 15 30 19 20 C21 30 25 33 27 33 C25 22 27 10 30 0Z"
+
+
+def fire_tile(x, y, w, h, streak):
+    """Streak tile: ember-orange frame, a glowing fire bed and a layered, flickering flame."""
+    fx, fy = x + w - 82, y + h - 86      # flame box 60x80, base just above the tile floor
+    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#140A0A" fill-opacity=".92" stroke="#FF6A2A" stroke-opacity=".55"/>',
+         f'<rect class="fireGlow" x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="11" fill="url(#fireBed)"/>',
+         f'<rect x="{x + 18}" y="{y}" width="{w - 36}" height="1.5" fill="#FF8A3D"/>',
+         f'<clipPath id="fireClip"><rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="11"/></clipPath>',
+         '<g clip-path="url(#fireClip)">',
+         f'<g transform="translate({fx:.1f},{fy}) scale(1.0)">',
+         f'<path class="fireGlow" d="{FLAME}" fill="#FF5A1F" opacity=".7" filter="url(#flameBlur)"/>',
+         f'<path class="fl fl1" d="{FLAME}" fill="url(#flOuter)"/>',
+         f'<g transform="translate(9,22) scale(.7)"><path class="fl fl2" d="{FLAME}" fill="url(#flMid)"/></g>',
+         f'<g transform="translate(17,42) scale(.44)"><path class="fl fl3" d="{FLAME}" fill="url(#flCore)"/></g>',
+         '</g>']
+    for k, (dx, dur, dl, ex) in enumerate([(-8, 1.8, 0, 22), (6, 2.2, .5, 30), (-3, 1.6, 1.1, 36), (10, 2.5, .2, 26), (-12, 2.0, 1.4, 32), (2, 1.7, .8, 40)]):
+        o.append(f'<circle class="ember" cx="{fx + ex:.1f}" cy="{fy + 40}" r="{1.3 + (k % 3) * .5:.1f}" fill="{"#FFD23F" if k % 2 else "#FF7A00"}" '
+                 f'style="--dx:{dx}px;animation-duration:{dur}s;animation-delay:-{dl}s"/>')
+    o.append("</g>")
+    return "\n".join(o)
+
 
 def render_telemetry(data):
     tpl = open(TPL, encoding="utf-8").read()
-    rows = []
-    labels = ["TOTAL STARS", "TOTAL COMMITS", "PULL REQUESTS", "ISSUES", "REPO COLLABS"]
-    vals = [data["stars"], data["commits"], data["prs"], data["issues"], data["collabs"]]
-    for i, (lab, v) in enumerate(zip(labels, vals)):
-        y = 122 + i * 40
-        a = ACCENTS[i]
-        rows.append(f"""    <rect x="40" y="{y - 11}" width="3" height="15" rx="1.5" fill="{a}"/>
-    <text class="mono" x="54" y="{y}" font-size="11.5" fill="#93A4BC" letter-spacing="1.2">{lab}</text>
-    <text class="mono" x="296" y="{y + 2}" font-size="19" font-weight="800" fill="{a}" text-anchor="end">{v}</text>
-    <line x1="40" y1="{y + 14}" x2="296" y2="{y + 14}" stroke="#141B2B" stroke-width="1"/>""")
-    combat = "\n".join(rows)
-    lrows = []
-    for i, l in enumerate(data["langs"][:6]):
-        y = 118 + i * 31
-        a = ACCENTS[i % len(ACCENTS)]
-        filled = max(1, round(l["pct"] / 10))
-        segs = "".join(
-            f'<rect class="seg" x="{j * 14}" y="0" width="11" height="8" rx="1.5" fill="{a if j < filled else "#16233A"}" '
-            f'style="animation-delay:{.2 + i * .1 + j * .04:.2f}s"/>' for j in range(10))
-        lrows.append(f"""    <text class="mono" x="652" y="{y}" font-size="11" fill="#C9D1D9">{l["name"].upper()}</text>
-    <text class="mono" x="908" y="{y}" font-size="11" font-weight="700" fill="{a}" text-anchor="end">{l["pct"]}%</text>
-    <g transform="translate(652,{y + 7})">{segs}</g>""")
-    langrows = "\n".join(lrows)
-    mx = max(data["weekly"]) or 1
-    spark = []
-    for i, v in enumerate(data["weekly"]):
-        h = max(2, round(v / mx * 13))
-        x = 430 + i * 6.7
-        spark.append(f'    <rect x="{x:.0f}" y="{302 - h}" width="5" height="{h}" rx="1" '
-                     f'fill="{"#00F5FF" if v == mx else "#233146"}" opacity="{0.9 if v else 0.5}"/>')
-    spark = "\n".join(spark)
-    ring = round(min(data["cur"] / max(data["long"], 1), 1) * 226.2, 1)
-    out = (tpl.replace("__COMBAT_ROWS__", combat)
-              .replace("__LANG_ROWS__", langrows)
-              .replace("__SPARK__", spark)
-              .replace("__TOTAL__", str(data["total"]))
-              .replace("__CUR__", str(data["cur"]))
-              .replace("__LONG__", str(data["long"]))
-              .replace("__LONGDATES__", data["long_dates"])
-              .replace("__RING_LEN__", str(ring))
-              .replace("__SINCE__", str(data["since"]))
-              .replace("__SYNC__", datetime.date.today().strftime("%Y-%m-%d")))
-    open(OUT, "w", encoding="utf-8", newline="\n").write(out)
-    print(f"telemetry.svg - commits:{data['commits']} streak:{data['cur']}/{data['long']}")
+    now = datetime.datetime.now(IST)
+    o = [f'<rect x="{X0}" y="0.5" width="{X1 - X0}" height="{H - 1}" rx="18" fill="url(#bg)"/>', '<g clip-path="url(#card)">',
+         f'<rect width="{W}" height="{H}" fill="url(#dots)"/><rect width="{W}" height="{H}" fill="url(#gC)"/><rect width="{W}" height="{H}" fill="url(#gM)"/>']
 
-def render_contrib(data):
-    """Isometric neon skyline of the 53-week contribution calendar."""
-    cal = data["cal"]
-    counts = sorted(d["c"] for w in cal for d in w if d["c"] > 0)
-    def pct(p):
-        return counts[int(len(counts) * p)] if counts else 1
-    t1, t2, t3, t4 = pct(.30), pct(.60), pct(.85), pct(.97)
-    def lvl(c):
-        if c <= 0: return 0
-        if c >= t4: return 5
-        if c >= t3: return 4
-        if c >= t2: return 3
-        if c >= t1: return 2
-        return 1
+    TL, TR = 42, W - 42
+    o.append(f'<g transform="translate({TL},30)" fill="none" stroke="{CY}" stroke-width="1.4"><path d="M0 11 L4 5 L7 8 L12 1"/></g>')
+    o.append(t("HMono", TL + 22, 41, 12.5, "TELEMETRY", MUTED, 3))
+    o.append(t("HMono", TL + 22 + width("HMono", "TELEMETRY", 12.5, 3) + 12, 41, 12.5, "/  LIVE METRICS", DIM, 3))
+    o.append(t("HMono", TR, 41, 12.5, "SYNCED " + now.strftime("%d %b %Y").upper(), MUTED, 3, "end"))
+    o.append(f'<rect x="{TL}" y="60" width="{TR - TL}" height="1" fill="url(#hair)"/>')
 
-    OX, OY, CW, CH = 286, 88, 8.0, 4.5
-    items = []
-    for i, week in enumerate(cal):
-        for day in week:
-            items.append((i + day["w"], i, day["w"], day["c"]))
-    items.sort()
-
-    floor, bars, parts = [], [], []
-    for s, i, j, c in items:
-        x, y = OX + (i - j) * CW, OY + (i + j) * CH
-        floor.append(f'    <polygon points="{x:.1f},{y - CH:.1f} {x + CW:.1f},{y:.1f} {x:.1f},{y + CH:.1f} {x - CW:.1f},{y:.1f}" fill="#0D1424" stroke="#1B2946" stroke-width="0.4"/>')
-        if c <= 0:
+    # ---- KPI tiles
+    best = datetime.date.fromisoformat(data["best_date"]).strftime("%b %d").upper()
+    kpis = [("CONTRIBUTIONS · 1Y", f'{data["total"]:,}', "", f'{data["active"]} ACTIVE DAYS', CY, "bolt"),
+            ("TOTAL COMMITS", f'{data["commits"]:,}', "", f'{data["prs"]} PULL REQUESTS', MG, "commit"),
+            ("CURRENT STREAK", str(data["cur"]), "DAYS", f'BEST DAY {data["best"]} · {best}', GR, "flame"),
+            ("LONGEST STREAK", str(data["long"]), "DAYS", data["long_dates"].replace("-", " – "), YL, "trophy")]
+    gap, px = 16, 24
+    tw = (W - 2 * px - 3 * gap) / 4
+    for i, (lab, val, unit, sub, col, ic) in enumerate(kpis):
+        x, y = px + i * (tw + gap), 80
+        if ic == "flame":
+            col = "#FF9A3D"
+            o.append(fire_tile(x, y, round(tw, 1), 116, data["cur"]))
+            o.append(t("HMono", x + 44, y + 32.5, 12.5, lab, "#FFC08A", 2))
+            o.append(f'<g transform="translate({x + 20:.1f},{y + 20})" stroke="#FFB627" stroke-width="1.5">{ICONS[ic]}</g>')
+            o.append(f'<text class="HOrbB heat" x="{x + 20:.1f}" y="{y + 78}" font-size="38" letter-spacing="1.5" fill="url(#fireText)">{esc(val)}</text>')
+            dx = x + 20 + width("HOrbB", val, 38, 1.5) + 8
+            o.append(t("HExoB", dx, y + 78, 16, "DAYS", "#FFB627", 1.5))
+            if data["cur"] >= 3:
+                cx = dx + width("HExoB", "DAYS", 16, 1.5) + 10
+                cw = width("HMono", "ON FIRE", 10.5, 1.6) + 16
+                o.append(f'<rect x="{cx:.1f}" y="{y + 63}" width="{cw:.1f}" height="20" rx="10" fill="#FF5A1F" fill-opacity=".18" stroke="#FF8A3D" stroke-opacity=".6"/>')
+                o.append(t("HMono", cx + cw / 2, y + 77, 10.5, "ON FIRE", "#FFC08A", 1.6, "middle"))
+            o.append(t("HMono", x + 20, y + 100, 12, sub, "#C9967A", 1.2))
             continue
-        h = 4 + min(c, 20) * 2.6
-        l = lvl(c)
-        col = CELLCOLORS[l]
-        d1, d2 = _shade(col, .55), _shade(col, .30)
-        delay = s * .014
-        glow = ' filter="url(#sglow)"' if l >= 4 else ''
-        bars.append(f'''    <g class="rise" style="animation-delay:{delay:.2f}s"{glow}>
-      <polygon points="{x:.1f},{y - CH - h:.1f} {x + CW:.1f},{y - h:.1f} {x:.1f},{y + CH - h:.1f} {x - CW:.1f},{y - h:.1f}" fill="{col}"/>
-      <polygon points="{x - CW:.1f},{y - h:.1f} {x:.1f},{y + CH - h:.1f} {x:.1f},{y + CH:.1f} {x - CW:.1f},{y:.1f}" fill="{d1}"/>
-      <polygon points="{x + CW:.1f},{y - h:.1f} {x:.1f},{y + CH - h:.1f} {x:.1f},{y + CH:.1f} {x + CW:.1f},{y:.1f}" fill="{d2}"/>
-    </g>''')
+        o.append(panel(x, y, round(tw, 1), 116, col))
+        cls = ' class="pulse"' if ic == "flame" and data["cur"] > 0 else ""
+        o.append(f'<g{cls} transform="translate({x + 20:.1f},{y + 20})" stroke="{col}" color="{col}" stroke-width="1.5">{ICONS[ic]}</g>')
+        o.append(t("HMono", x + 44, y + 32.5, 12.5, lab, MUTED, 2))
+        o.append(t("HOrbB", x + 20, y + 78, 34, val, col, 1.5))
+        if unit:
+            o.append(t("HExoB", x + 20 + width("HOrbB", val, 34, 1.5) + 8, y + 78, 16, unit, col, 1.5, extra=' opacity=".85"'))
+        o.append(t("HMono", x + 20, y + 100, 12, sub, "#7D8CA6", 1.2))
 
-    stats = [
-        ("TOTAL_CONTRIB", data["total"], "#00F5FF"),
-        ("ACTIVE_DAYS", data["active"], "#FF6CF0"),
-        ("BEST_DAY", f'{data["best"]}c', "#FFD700"),
-        ("STREAK_CUR", f'{data["cur"]}d', "#39FF14"),
-    ]
-    statcol = ""
-    for k, (lab, v, a) in enumerate(stats):
-        y = 150 + k * 54
-        statcol += f'''    <rect x="800" y="{y - 22}" width="3" height="30" rx="1.5" fill="{a}"/>
-    <text class="mono" x="814" y="{y - 6}" font-size="9.5" fill="#5C6773" letter-spacing="1.5">{lab}</text>
-    <text class="mono" x="814" y="{y + 14}" font-size="21" font-weight="800" fill="{a}">{v}</text>
-'''
+    # ---- weekly activity (last 26 weeks)
+    px0, py0, pw, ph = 24, 212, 724, 236
+    o.append(panel(px0, py0, pw, ph, CY))
+    o.append(t("HMono", px0 + 22, py0 + 32, 13, "WEEKLY ACTIVITY", INK, 3))
+    o.append(t("HMono", px0 + 22 + width("HMono", "WEEKLY ACTIVITY", 13, 3) + 10, py0 + 32, 12, "· LAST 26 WEEKS", DIM, 2))
+    weekly = data["weekly"][-26:]
+    weeks = data.get("cal", [])[-26:]
+    mx = max(weekly) or 1
+    o.append(t("HMono", px0 + pw - 22, py0 + 32, 12, f"PEAK {mx}/WK", CY, 1.6, "end"))
+    cx0, cx1, cy0, cy1 = px0 + 62, px0 + pw - 22, py0 + 58, py0 + ph - 40
+    for frac in (0, .5, 1):
+        gy = cy1 - (cy1 - cy0) * frac
+        o.append(f'<line x1="{cx0}" y1="{gy:.1f}" x2="{cx1}" y2="{gy:.1f}" stroke="#1D2A44" stroke-dasharray="{"0" if frac == 0 else "3 4"}"/>')
+        o.append(t("HMono", cx0 - 10, gy + 4, 11.5, str(round(mx * frac)), DIM, 0.5, "end"))
+    n = len(weekly)
+    slot = (cx1 - cx0) / n
+    bw = slot * .64
+    last_month = None
+    for k, v in enumerate(weekly):
+        bx = cx0 + k * slot + (slot - bw) / 2
+        h = max(2, (cy1 - cy0) * v / mx)
+        fill = "url(#barNow)" if k == n - 1 else ("url(#barHi)" if v == mx else "url(#bar)")
+        o.append(f'<rect class="grow" x="{bx:.1f}" y="{cy1 - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="{fill}" style="animation-delay:{k * .025:.3f}s"/>')
+        if v == mx:
+            o.append(t("HMono", bx + bw / 2, cy1 - h - 8, 11.5, str(v), CY, 0.5, "middle"))
+        if k < len(weeks):
+            m = datetime.date.fromisoformat(weeks[k][0]["d"]).strftime("%b").upper()
+            if m != last_month and bx < cx1 - 2.5 * slot:   # keep clear of the NOW label
+                o.append(t("HMono", bx, cy1 + 22, 11.5, m, MUTED, 1.4))
+                last_month = m
+    o.append(t("HMono", cx0 + (n - 1) * slot + slot / 2, cy1 + 22, 11.5, "NOW", MG, 1.4, "middle"))
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="940" height="430" viewBox="0 0 940 430">
-  <defs>
-    <linearGradient id="skedge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00F5FF" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#00F5FF" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#FF00FF" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="horizon" cx="0.45" cy="0.5" r="0.55">
-      <stop offset="0" stop-color="#00F5FF" stop-opacity="0.10"/>
-      <stop offset="0.6" stop-color="#FF00FF" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ssweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00F5FF" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#00F5FF" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#00F5FF" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="sglow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="2.6"/>
-    </filter>
-    <style><![CDATA[
-      .mono  {{ font-family:'Cascadia Code','JetBrains Mono',Consolas,'Courier New',monospace; }}
-      .rise  {{ animation: rise .55s cubic-bezier(.2,.8,.3,1.1) backwards; }}
-      .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
-      .sweep {{ animation: sweepx 13s linear infinite; }}
-      .run   {{ animation: run 8s linear infinite; }}
-      .pt    {{ animation-name: prise; animation-timing-function: linear; animation-iteration-count: infinite; opacity:0; }}
-      @keyframes rise   {{ 0% {{opacity:0;transform:translateY(16px)}} 100% {{opacity:1;transform:translateY(0)}} }}
-      @keyframes pulse  {{ 0%,100% {{opacity:1}} 50% {{opacity:.3}} }}
-      @keyframes sweepx {{ 0% {{transform:translateX(0);opacity:0}} 10% {{opacity:1}} 90% {{opacity:1}} 100% {{transform:translateX(900px);opacity:0}} }}
-      @keyframes run    {{ 0% {{transform:translateX(-8px);opacity:0}} 12% {{opacity:.9}} 88% {{opacity:.9}} 100% {{transform:translateX(900px);opacity:0}} }}
-      @keyframes prise  {{ 0% {{transform:translateY(0);opacity:0}} 15% {{opacity:.7}} 80% {{opacity:.3}} 100% {{transform:translateY(-220px);opacity:0}} }}
-    ]]></style>
-  </defs>
+    # ---- languages
+    lx0, lw = px0 + pw + 16, W - px - (px0 + pw + 16)
+    o.append(panel(lx0, py0, lw, ph, MG))
+    o.append(t("HMono", lx0 + 22, py0 + 32, 13, "LANGUAGES", INK, 3))
+    o.append(t("HMono", lx0 + lw - 22, py0 + 32, 12, "BY CODE SIZE", DIM, 2, "end"))
+    langs = data["langs"][:6]
+    inner = lw - 44
+    x = lx0 + 22
+    tot = sum(l["pct"] for l in langs) or 1
+    for i, l in enumerate(langs):
+        w = inner * l["pct"] / tot
+        o.append(f'<rect class="fillx" x="{x:.1f}" y="{py0 + 50}" width="{max(w - 2, 2):.1f}" height="10" rx="2" fill="{LANG_COL[i]}" style="animation-delay:{i * .08:.2f}s"/>')
+        x += w
+    for i, l in enumerate(langs):
+        ry = py0 + 92 + i * 23.5
+        o.append(f'<rect x="{lx0 + 22}" y="{ry - 10}" width="10" height="10" rx="2" fill="{LANG_COL[i]}"/>')
+        o.append(t("HExo", lx0 + 42, ry, 15, l["name"], "#DCE6F5", 0.3))
+        pct = f'{l["pct"]:.1f}%'
+        o.append(t("HMono", lx0 + lw - 22, ry, 13, pct, LANG_COL[i], 1, "end"))
+        bar0 = lx0 + 160
+        bar1 = lx0 + lw - 22 - width("HMono", pct, 13, 1) - 14
+        o.append(f'<rect x="{bar0}" y="{ry - 7}" width="{bar1 - bar0:.1f}" height="5" rx="2.5" fill="#16203A"/>')
+        o.append(f'<rect class="fillx" x="{bar0}" y="{ry - 7}" width="{(bar1 - bar0) * l["pct"] / langs[0]["pct"]:.1f}" height="5" rx="2.5" fill="{LANG_COL[i]}" style="animation-delay:{.2 + i * .08:.2f}s"/>')
 
-  <rect x="8" y="8" width="924" height="414" rx="12" fill="#070A12" stroke="#1F2A37" stroke-width="1"/>
-  <rect x="8" y="8" width="924" height="2" rx="1" fill="url(#skedge)" opacity="0.8"/>
-  <ellipse cx="430" cy="240" rx="380" ry="200" fill="url(#horizon)"/>
-  <g stroke="#2A3A54" stroke-width="1.4" fill="none" opacity="0.9">
-    <path d="M15 23 V15 H23"/><path d="M917 15 H925 V23"/>
-    <path d="M15 407 V415 H23"/><path d="M917 415 H925 V407"/>
-  </g>
+    o.append(f'<rect class="sweep" x="-200" y="0" width="160" height="{H}" fill="url(#sweepG)"/>')
+    o.append("</g>")
+    o.append(f'<rect x="{X0 + .5}" y="1" width="{X1 - X0 - 1}" height="{H - 2}" rx="17.5" fill="none" stroke="#1C2740"/>')
+    o.append(f'<rect x="{X0 + 40}" y="0.5" width="{X1 - X0 - 80}" height="1.5" fill="url(#hairC)"/>')
+    alt = (f'Telemetry: {data["total"]:,} contributions in the last year, {data["commits"]:,} commits, '
+           f'current streak {data["cur"]} days, longest {data["long"]} days. Top languages: ' + ", ".join(f'{l["name"]} {l["pct"]:.0f}%' for l in langs))
+    out = tpl.replace("{{BODY}}", "\n".join(o)).replace("{{ALT}}", esc(alt))
+    open(OUT, "w", encoding="utf-8", newline="\n").write(out)
 
-  <text class="mono" x="26" y="38" font-size="12" fill="#00F5FF" letter-spacing="3">CONTRIBUTION.SKYLINE</text>
-  <text class="mono" x="240" y="38" font-size="12" fill="#5C6773" letter-spacing="3">//</text>
-  <text class="mono" x="266" y="38" font-size="12" fill="#C9D1D9" letter-spacing="2.5">LAST_365_DAYS</text>
-  <circle class="pulse" cx="890" cy="34" r="3" fill="#39FF14"/>
-  <text class="mono" x="910" y="38" font-size="11" fill="#5C6773" letter-spacing="1.5" text-anchor="end">ISO-RENDER · AUTO-SYNC DAILY</text>
-  <line x1="20" y1="50" x2="920" y2="50" stroke="#1F2A37" stroke-width="1"/>
-
-{"".join(floor)}
-{"".join(bars)}
-
-  <rect class="sweep" x="20" y="60" width="30" height="310" fill="url(#ssweep)" opacity="0"/>
-  <circle class="pt" cx="300" cy="380" r="1.6" fill="#00F5FF" style="animation-duration:9s;animation-delay:-2s"/>
-  <circle class="pt" cx="420" cy="385" r="1.3" fill="#FF00FF" style="animation-duration:11s;animation-delay:-6s"/>
-  <circle class="pt" cx="560" cy="382" r="1.7" fill="#00F5FF" style="animation-duration:8s;animation-delay:-4s"/>
-  <circle class="pt" cx="680" cy="386" r="1.4" fill="#FFD700" style="animation-duration:12s;animation-delay:-8s"/>
-
-{statcol}
-  <line x1="790" y1="80" x2="790" y2="380" stroke="#1F2A37" stroke-width="1"/>
-
-  <line x1="20" y1="392" x2="920" y2="392" stroke="#141B2B" stroke-width="1"/>
-  <text class="mono" x="30" y="410" font-size="9.5" fill="#5C6773" letter-spacing="1.5">PEAK <tspan fill="#FFD700" font-weight="700">{data["best"]} CONTRIBUTIONS</tspan> · {data["best_date"]}</text>
-  <text class="mono" x="910" y="410" font-size="9.5" fill="#5C6773" letter-spacing="1" text-anchor="end">53 WEEKS · {len(cal) * 7} CELLS · STREAK <tspan fill="#39FF14" font-weight="700">{data["cur"]}D</tspan> / MAX <tspan fill="#FF6CF0" font-weight="700">{data["long"]}D</tspan></text>
-
-  <circle class="run" cx="10" cy="9" r="2.2" fill="#00F5FF" filter="url(#sglow)"/>
-</svg>
-'''
-    open(OUT_CONTRIB, "w", encoding="utf-8", newline="\n").write(svg)
-    print(f"contrib.svg skyline - {sum(1 for w in cal for d in w if d['c'] > 0)} bars, thresholds {t1}/{t2}/{t3}/{t4}")
 
 def render(data):
     render_telemetry(data)
-    if data.get("cal"):
-        render_contrib(data)
+
 
 def main():
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")

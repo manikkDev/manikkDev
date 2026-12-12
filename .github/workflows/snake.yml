@@ -2,31 +2,47 @@ name: Contribution Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "40 0 * * *"   # after telemetry.yml refreshes the seed data
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/snake.yml"
+      - ".github/scripts/wrap-snake.py"
+      - "assets/snake.tpl.svg"
 
 permissions:
   contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate snake SVGs
+      - uses: actions/checkout@v5
+
+      - name: Generate the snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?palette=github-light
-            dist/github-snake-dark.svg?color_snake=#00F5FF&color_dots=#0A0A0A,#1A0B3D,#3A0CA3,#C026D3,#FF00FF
+          outputs: dist/snake.svg
 
-      - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Frame it as a game screen
+        run: python .github/scripts/wrap-snake.py dist/snake.svg
+
+      - name: Commit if changed
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/snake.svg
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: refresh snake"
+            git pull --rebase
+            git push
+          fi

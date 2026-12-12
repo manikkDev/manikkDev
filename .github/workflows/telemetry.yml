@@ -10,6 +10,7 @@ on:
       - ".github/scripts/gen-telemetry.py"
       - ".github/scripts/telemetry-seed.json"
       - "assets/telemetry.tpl.svg"
+      - ".github/scripts/glyphs.json"
 
 permissions:
   contents: write
@@ -30,10 +31,11 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/telemetry.svg assets/contrib.svg .github/scripts/telemetry-seed.json
+          git add assets/telemetry.svg .github/scripts/telemetry-seed.json
           if git diff --cached --quiet; then
             echo "no change"
           else
             git commit -m "chore: refresh telemetry stats"
+            git pull --rebase
             git push
           fi

@@ -742,6 +742,99 @@ def trophies():
         open(os.path.join(ROOT, "assets", "trophies", tr["slug"] + ".svg"), "w", encoding="utf-8").write(svg)
 
 
+# ---------------------------------------------------------------- telemetry (template; gen-telemetry.py draws the body)
+TEL_W, TEL_H = 1200, 470
+TEL_FAMS = ("HMono", "HOrbB", "HExo", "HExoB")
+
+
+def telemetry_tpl():
+    d = Doc()
+    css = d.css({fam: ASCII for fam in TEL_FAMS}) + f"""
+.pulse{{animation:pulse 2.2s ease-in-out infinite}}
+.grow{{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:50% 100%}}
+.fillx{{animation:fillx 1s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:0 50%}}
+.sweep{{animation:sweep 12s ease-in-out infinite}}
+@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+@keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}
+@keyframes fillx{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}
+.fl{{transform-box:fill-box;transform-origin:50% 100%}}
+.fl1{{animation:fl1 1.3s ease-in-out infinite}} .fl2{{animation:fl2 .9s ease-in-out infinite}} .fl3{{animation:fl3 .7s ease-in-out infinite}}
+.fireGlow{{animation:fireGlow 1.6s ease-in-out infinite}}
+.heat{{animation:heat 2.4s ease-in-out infinite}}
+.ember{{animation:ember linear infinite;opacity:0}}
+@keyframes fl1{{0%,100%{{transform:scale(1,1) skewX(0)}}30%{{transform:scale(1.04,1.1) skewX(-3deg)}}60%{{transform:scale(.97,.95) skewX(2deg)}}}}
+@keyframes fl2{{0%,100%{{transform:scale(1,1) skewX(0)}}40%{{transform:scale(.94,1.12) skewX(4deg)}}70%{{transform:scale(1.03,.92) skewX(-2deg)}}}}
+@keyframes fl3{{0%,100%{{transform:scale(1,1)}}50%{{transform:scale(.9,1.16)}}}}
+@keyframes fireGlow{{0%,100%{{opacity:.75}}35%{{opacity:1}}60%{{opacity:.6}}80%{{opacity:.9}}}}
+@keyframes heat{{0%,100%{{opacity:.9}}50%{{opacity:1}}}}
+@keyframes ember{{0%{{transform:translate(0,0);opacity:0}}12%{{opacity:1}}100%{{transform:translate(var(--dx),-70px);opacity:0}}}}
+{REDUCED}"""
+    defs = f"""<defs>
+<linearGradient id="fireText" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FFB627"/><stop offset="1" stop-color="#FF4D1C"/></linearGradient>
+<linearGradient id="flOuter" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF2A00"/><stop offset=".6" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".2"/></linearGradient>
+<linearGradient id="flMid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A00"/><stop offset="1" stop-color="#FFB627" stop-opacity=".5"/></linearGradient>
+<linearGradient id="flCore" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFD23F" stop-opacity=".6"/></linearGradient>
+<radialGradient id="fireBed" cx=".82" cy="1" r=".75"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".42"/><stop offset=".55" stop-color="#FF2A00" stop-opacity=".12"/><stop offset="1" stop-color="#FF2A00" stop-opacity="0"/></radialGradient>
+<filter id="flameBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".2" cy=".15" r=".5"><stop offset="0" stop-color="{CY}" stop-opacity=".10"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".9" cy=".95" r=".5"><stop offset="0" stop-color="{MG}" stop-opacity=".08"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8FB8"/><stop offset="1" stop-color="#173452"/></linearGradient>
+<linearGradient id="barHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CY}"/><stop offset="1" stop-color="#0A7A8C"/></linearGradient>
+<linearGradient id="barNow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{MG}"/><stop offset="1" stop-color="#7A1577"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{TEL_H - 1}" rx="18"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{TEL_W}" height="{TEL_H}" viewBox="0 0 {TEL_W} {TEL_H}" role="img" aria-label="{{{{ALT}}}}">\n'
+           f'<title>{{{{ALT}}}}</title>\n{defs}\n{{{{BODY}}}}\n</svg>\n')
+    open(os.path.join(ROOT, "assets", "telemetry.tpl.svg"), "w", encoding="utf-8").write(svg)
+
+
+# ---------------------------------------------------------------- snake game screen (template; wrap-snake.py fills it)
+SNK_W, SNK_H = 1200, 452
+
+
+def snake_tpl():
+    d = Doc()
+    css = d.css({fam: ASCII for fam in ("HMono", "HOrbB", "HExoB")}) + f"""
+.pulse{{animation:pulse 2.2s ease-in-out infinite}}
+.blink{{animation:blink 1.1s steps(1) infinite}}
+.crt{{animation:crt 5s linear infinite}}
+.sweep{{animation:sweep 12s ease-in-out infinite}}
+@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
+@keyframes crt{{0%{{transform:translateY(-40px)}}100%{{transform:translateY(320px)}}}}
+@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}
+{REDUCED}"""
+    defs = f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".15" cy=".1" r=".5"><stop offset="0" stop-color="{CY}" stop-opacity=".10"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".9" cy=".95" r=".5"><stop offset="0" stop-color="{MG}" stop-opacity=".08"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity=".14"/></pattern>
+<radialGradient id="screenGlow" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="{CY}" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<linearGradient id="crtBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset="1" stop-color="{CY}" stop-opacity=".07"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="glowF" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{SNK_H - 1}" rx="18"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{SNK_W}" height="{SNK_H}" viewBox="0 0 {SNK_W} {SNK_H}" role="img" aria-label="{{{{ALT}}}}">\n'
+           f'<title>{{{{ALT}}}}</title>\n{defs}\n{{{{BODY}}}}\n</svg>\n')
+    open(os.path.join(ROOT, "assets", "snake.tpl.svg"), "w", encoding="utf-8").write(svg)
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -779,6 +872,8 @@ if __name__ == "__main__":
     arsenal()
     quests()
     trophies()
+    telemetry_tpl()
+    snake_tpl()
     for k in BRANDS:
         social(k)
     print("ok")

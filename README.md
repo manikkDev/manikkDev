@@ -98,47 +98,24 @@
 
 <div align="center">
 
-<img src="./assets/telemetry.svg?v=1" width="100%" alt="telemetry — combat stats, engagement streak, language loadout"/>
-
-<br/><br/>
-
 <!-- Generated daily by .github/workflows/telemetry.yml -->
-<img src="./profile-3d-contrib/profile-neon.svg" width="100%" alt="3D contribution graph"/>
+<img src="./assets/telemetry.svg" width="100%" alt="Telemetry: contributions, commits, streaks, weekly activity and languages"/>
 
-<br/>
-
-<!-- Generated daily by .github/workflows/snake.yml -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manikkDev/manikkDev/output/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/manikkDev/manikkDev/output/github-snake.svg"/>
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/manikkDev/manikkDev/output/github-snake-dark.svg" width="100%"/>
-</picture>
+<!-- Generated daily by .github/workflows/snake.yml (Platane/snk, framed by wrap-snake.py) -->
+<img src="./assets/snake.svg" width="100%" alt="Contribution snake game eating a year of commits"/>
 
 </div>
 
 <br/>
 
 <!-- ============================================================ -->
-<!--  06 // ROADMAP                                                -->
-<!-- ============================================================ -->
-
-<a name="roadmap"></a>
-<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:FF00FF,50:39FF14,100:00F5FF" width="100%" alt="divider"/>
-
-## `06` ROADMAP
-
-<img src="./assets/roadmap.svg" width="100%" alt="roadmap"/>
-
-<br/>
-
-<!-- ============================================================ -->
-<!--  07 // CONTACT                                                -->
+<!--  06 // CONTACT                                                -->
 <!-- ============================================================ -->
 
 <a name="contact"></a>
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:FFD700,50:FF00FF,100:00F5FF" width="100%" alt="divider"/>
 
-## `07` CONTACT
+## `06` CONTACT
 
 <div align="center">
 
