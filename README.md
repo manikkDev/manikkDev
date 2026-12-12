@@ -2,40 +2,21 @@
 <!--  MANIKARAJ ANBURAJ  //  GITHUB PROFILE                        -->
 <!--  Theme: Cyberpunk Neon  |  cyan 00F5FF  magenta FF00FF        -->
 <!--         yellow FFD700   |  green 39FF14  bg 0A0A0A            -->
-<!--  Search for "TODO:" to find the placeholders you must fill.   -->
+<!--  Hero: .github/scripts/build-header.py + gen-header.py       -->
 <!-- ============================================================ -->
 
 <a name="top"></a>
 
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Manikaraj Anburaj — Game Developer · Full-Stack Engineer"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2800&pause=900&color=00F5FF&center=true&vCenter=true&multiline=false&repeat=true&width=900&height=60&lines=Building+worlds+in+Roblox%2C+Unity+and+Unreal+Engine;Shipping+MERN+%2B+TypeScript+products+end-to-end;2x+Hackathon+Winner+%7C+B.E.+Computer+Engineering;Turning+ideas+into+playable%2C+shippable+systems" alt="typing intro"/>
-
-<br/>
-
-<!-- Auto-refreshed daily by .github/workflows/statusbar.yml -->
-<img src="./assets/statusbar.svg?v=4" width="100%" alt="status bar"/>
-<!-- invisible pixel keeps the komarev view counter live without showing the stock badge -->
-<img src="https://komarev.com/ghpvc/?username=manikkDev" width="1" height="1" alt=""/>
-
-<br/>
-
-<!-- TODO: replace YOUR_PORTFOLIO_URL and YOUR_YOUTUBE_URL -->
-
-<a href="https://www.linkedin.com/in/manikaraj-anburaj-4550ba354"><img src="./assets/ui/social-linkedin.svg" alt="LinkedIn"/></a>
-<a href="mailto:manikraj8433@gmail.com"><img src="./assets/ui/social-email.svg" alt="Email"/></a>
-<a href="YOUR_PORTFOLIO_URL"><img src="./assets/ui/social-portfolio.svg" alt="Portfolio"/></a>
-<a href="YOUR_YOUTUBE_URL"><img src="./assets/ui/social-youtube.svg" alt="YouTube"/></a>
+<!-- Hero: built by .github/scripts/build-header.py; live data refreshed every 3h by .github/workflows/header.yml -->
+<img src="./assets/header.svg" width="100%" alt="Manikaraj Anburaj — Game Developer, Full-Stack Engineer, Content Creator. Live card: what I am building right now."/>
+<a href="https://www.linkedin.com/in/manikaraj-anburaj-4550ba354"><img src="./assets/ui/social-linkedin.svg" width="25%" alt="LinkedIn"/></a><a href="mailto:manikraj8433@gmail.com"><img src="./assets/ui/social-email.svg" width="25%" alt="Email"/></a><a href="https://portfolio-web-rouge-iota.vercel.app"><img src="./assets/ui/social-portfolio.svg" width="25%" alt="Portfolio"/></a><a href="https://www.youtube.com/@swertzyt"><img src="./assets/ui/social-youtube.svg" width="25%" alt="YouTube"/></a>
 
 </div>
 
-<br/>
-
-
-
-<br/>
+<!-- invisible pixel keeps the komarev view counter live -->
+<img src="https://komarev.com/ghpvc/?username=manikkDev" width="1" height="1" alt=""/>
 
 <!-- ============================================================ -->
 <!--  01 // PLAYER PROFILE                                         -->
@@ -188,12 +169,7 @@
 
 <br/>
 
-<!-- TODO: replace YOUR_PORTFOLIO_URL and YOUR_YOUTUBE_URL -->
-
-<a href="https://www.linkedin.com/in/manikaraj-anburaj-4550ba354"><img src="./assets/ui/social-linkedin.svg" alt="LinkedIn"/></a>
-<a href="mailto:manikraj8433@gmail.com"><img src="./assets/ui/social-email.svg" alt="Email"/></a>
-<a href="YOUR_PORTFOLIO_URL"><img src="./assets/ui/social-portfolio.svg" alt="Portfolio"/></a>
-<a href="YOUR_YOUTUBE_URL"><img src="./assets/ui/social-youtube.svg" alt="YouTube"/></a>
+<a href="https://www.linkedin.com/in/manikaraj-anburaj-4550ba354"><img src="./assets/ui/social-linkedin.svg" width="25%" alt="LinkedIn"/></a><a href="mailto:manikraj8433@gmail.com"><img src="./assets/ui/social-email.svg" width="25%" alt="Email"/></a><a href="https://portfolio-web-rouge-iota.vercel.app"><img src="./assets/ui/social-portfolio.svg" width="25%" alt="Portfolio"/></a><a href="https://www.youtube.com/@swertzyt"><img src="./assets/ui/social-youtube.svg" width="25%" alt="YouTube"/></a>
 
 <br/><br/>
 

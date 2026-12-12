@@ -1,0 +1,334 @@
+"""Builds the hero section SVGs: assets/header.tpl.svg and assets/ui/social-*.svg.
+
+Fonts are subset and embedded so the art renders identically on every OS
+(GitHub serves SVGs as <img>, which can't load web fonts). All fonts are SIL OFL.
+Run locally after a design change:  python .github/scripts/build-header.py
+gen-header.py (CI) then fills the live data into assets/header.svg.
+"""
+import base64, io, json, os, sys
+from fontTools.ttLib import TTFont
+from fontTools import subset
+from fontTools.varLib import instancer
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+WIN = "C:/Windows/Fonts/"
+USER_FONTS = os.path.expandvars("%LOCALAPPDATA%/Microsoft/Windows/Fonts/")
+FONTS = {  # family -> (file, variable wght or None)
+    "HOrb": (WIN + "Orbitron-Black.ttf", None),
+    "HOrbB": (WIN + "Orbitron-Bold.ttf", None),
+    "HExo": (WIN + "Exo2-SemiBold.ttf", None),
+    "HExoB": (WIN + "Exo2-Bold.ttf", None),
+    "HMono": (USER_FONTS + "GeistMono[wght].ttf", 500),
+}
+FALLBACK = {
+    "HOrb": "'Orbitron','Segoe UI',Arial,sans-serif",
+    "HOrbB": "'Orbitron','Segoe UI',Arial,sans-serif",
+    "HExo": "'Exo 2','Segoe UI',Arial,sans-serif",
+    "HExoB": "'Exo 2','Segoe UI',Arial,sans-serif",
+    "HMono": "'Geist Mono','Cascadia Code',Consolas,monospace",
+}
+_cache = {}
+
+
+def font(fam):
+    if fam not in _cache:
+        path, wght = FONTS[fam]
+        f = TTFont(path)
+        if wght:
+            f = instancer.instantiateVariableFont(f, {"wght": wght})
+        _cache[fam] = f
+    return _cache[fam]
+
+
+def width(fam, text, size, ls=0.0):
+    f = font(fam)
+    cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    missing = [c for c in text if ord(c) not in cmap]
+    assert not missing, f"{fam} lacks glyphs {missing}"
+    return sum(hmtx[cmap[ord(c)]][0] for c in text) * size / upm + ls * len(text)
+
+
+def font_face(fam, chars):
+    buf = io.BytesIO()
+    f = TTFont(io.BytesIO(_save(font(fam))))
+    opts = subset.Options()
+    opts.flavor = "woff"
+    opts.layout_features = ["kern", "liga"]
+    opts.name_IDs = []
+    s = subset.Subsetter(opts)
+    s.populate(text="".join(sorted(set(chars))))
+    s.subset(f)
+    f.flavor = "woff"
+    f.save(buf)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    return f"@font-face{{font-family:'{fam}';src:url(data:font/woff;base64,{b64}) format('woff');}}"
+
+
+def _save(f):
+    b = io.BytesIO()
+    f.save(b)
+    return b.getvalue()
+
+
+class Doc:
+    """Collects the text used per font so the subsets hold exactly what is drawn."""
+
+    def __init__(self):
+        self.used = {k: set() for k in FONTS}
+
+    def t(self, fam, x, y, size, text, fill, ls=0, anchor="start", extra=""):
+        self.used[fam].update(text)
+        esc = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+        return (f'<text class="{fam}" x="{x:g}" y="{y:g}" font-size="{size:g}" '
+                f'letter-spacing="{ls:g}" fill="{fill}"{a}{extra}>{esc}</text>')
+
+    def css(self, extra_chars=None):
+        extra_chars = extra_chars or {}
+        faces, classes = [], []
+        for fam in FONTS:
+            chars = self.used[fam] | set(extra_chars.get(fam, ""))
+            if chars:
+                faces.append(font_face(fam, chars))
+                classes.append(f".{fam}{{font-family:'{fam}',{FALLBACK[fam]};}}")
+        return "\n".join(faces + classes)
+
+
+CY, MG, YL, GR = "#00F5FF", "#FF2BF5", "#FFD23F", "#3DFF7A"
+INK, MUTED, DIM = "#E8F1FF", "#8D9BB4", "#4C5A73"
+REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
+
+# ---------------------------------------------------------------- header
+W, H = 1200, 508
+CX0, CX1 = 6, 1194          # card edges; social row pills share these edges
+L, R = 64, 1136             # content margins
+ASCII = "".join(chr(c) for c in range(32, 127)) + "·×…—"
+DYNAMIC = {"HExoB": ASCII, "HMono": ASCII, "HOrbB": ASCII}   # families gen-header.py writes live text in
+NOW = (756, 88, 380, 316)   # Now-building card; gen-header.py draws inside it
+
+
+def header():
+    d = Doc()
+    o = []
+
+    name1, name2 = "MANIKARAJ", "ANBURAJ"
+    ls_name, size = 6, 72
+    assert width("HOrb", name1, size, ls_name) <= 670
+
+    roles = ["GAME DEVELOPER", "FULL-STACK ENGINEER", "CONTENT CREATOR"]
+    lines = [
+        "Building games in Roblox, Unity & Unreal Engine",
+        "Shipping full-stack products with React, Node & TS",
+        "3× winner · CodeCraftors · Enigma · Pitch League",
+        "Jr. Game Co-ordinator @ SIES GST",
+        "Editing & motion design on YouTube · @swertzyt",
+    ]
+
+    # ---- background
+    o.append(f'<rect x="{CX0}" y="0.5" width="{CX1-CX0}" height="{H-1}" rx="18" fill="url(#bg)"/>')
+    o.append('<g clip-path="url(#card)">')
+    o.append(f'<rect width="{W}" height="{H}" fill="url(#dots)"/>')
+    o.append(f'<rect width="{W}" height="{H}" fill="url(#gC)"/><rect width="{W}" height="{H}" fill="url(#gM)"/>')
+
+    hz, fy = 330, 424
+    fl = [f'<line x1="600" y1="{hz}" x2="{600 + i * 160}" y2="{fy}"/>' for i in range(-9, 10)]
+    for k in range(1, 8):
+        y = hz + (fy - hz) * (k / 7) ** 1.8
+        fl.append(f'<line x1="0" y1="{y:.1f}" x2="{W}" y2="{y:.1f}"/>')
+    o.append(f'<g mask="url(#floorMask)" stroke="#2A3F6E" stroke-width="1">{"".join(fl)}'
+             f'<rect class="floorRun" x="0" y="{hz}" width="{W}" height="1.5" fill="{CY}" stroke="none"/></g>')
+    pts = [(120, 2.0, CY, 11, 1), (260, 1.4, MG, 14, 5), (430, 1.8, CY, 12, 8), (590, 1.3, YL, 16, 3),
+           (690, 1.6, CY, 13, 10), (1150, 1.5, MG, 15, 6), (40, 1.3, GR, 17, 2)]
+    for x, r, c, dur, dl in pts:
+        o.append(f'<circle class="pt" cx="{x}" cy="{fy}" r="{r}" fill="{c}" style="animation-duration:{dur}s;animation-delay:-{dl}s"/>')
+
+    # ---- top bar
+    o.append(f'<g transform="translate({L},30)"><path d="M6 0 L12 6 L6 12 L0 6Z" fill="none" stroke="{CY}" stroke-width="1.4"/>'
+             f'<circle cx="6" cy="6" r="1.6" fill="{CY}"/></g>')
+    o.append(d.t("HMono", L + 22, 40.5, 11, "MANIK.DEV", MUTED, 3))
+    o.append(d.t("HMono", L + 22 + width("HMono", "MANIK.DEV", 11, 3) + 12, 40.5, 11, "/  GAME DEV · WEB · CONTENT", DIM, 3))
+    d.used["HMono"].update("SYNCED 0123456789 JANFEBMRPYULGOCTSVD")
+    o.append(f'<text class="HMono" x="{R}" y="40.5" font-size="11" letter-spacing="3" fill="{DIM}" text-anchor="end">{{{{SYNCED}}}}</text>')
+    o.append(f'<rect x="{L}" y="60" width="{R-L}" height="1" fill="url(#hair)"/>')
+
+    # ---- left column
+    o.append(f'<rect x="{L}" y="103" width="18" height="2" fill="{MG}"/>')
+    x = L + 28
+    for i, (txt, col) in enumerate((("PLAYER 01", MG), ("EST. 2024", DIM), ("3× WINNER", YL))):
+        if i:
+            o.append(f'<circle cx="{x + 13:.1f}" cy="104" r="1.6" fill="{DIM}"/>')
+            x += 26
+        o.append(d.t("HMono", x, 108, 12, txt, col, 4))
+        x += width("HMono", txt, 12, 4) - 4   # drop trailing letter-spacing
+
+    ys = (186, 186 + round(size * 1.08))
+    for txt, y in zip((name1, name2), ys):
+        common = f' font-size="{size}" letter-spacing="{ls_name}"'
+        d.used["HOrb"].update(txt)
+        o.append(f'<text class="HOrb" x="{L}" y="{y}"{common} fill="{CY}" opacity=".5" filter="url(#bloom)">{txt}</text>')
+        o.append(f'<g class="gC"><text class="HOrb" x="{L - 2}" y="{y}"{common} fill="{CY}" opacity=".55">{txt}</text></g>')
+        o.append(f'<g class="gM"><text class="HOrb" x="{L + 2}" y="{y}"{common} fill="{MG}" opacity=".5">{txt}</text></g>')
+        o.append(f'<text class="HOrb" x="{L}" y="{y}"{common} fill="url(#nameFill)">{txt}</text>')
+
+    ry = ys[1] + 46
+    x = L
+    for i, role in enumerate(roles):
+        if i:
+            o.append(f'<rect x="{x + 8:.1f}" y="{ry - 8.5}" width="5" height="5" fill="{MG}" transform="rotate(45 {x + 10.5:.1f} {ry - 6})"/>')
+            x += 21
+        o.append(d.t("HExo", x, ry, 15, role, "#B7CCEA", 2.8))
+        x += width("HExo", role, 15, 2.8)
+    assert x < 720, x
+
+    ty = ry + 42
+    tx = L + 22
+    o.append(d.t("HMono", L, ty, 15, ">", GR, 0))
+    n = len(lines)
+    cyc = 4.5 * n
+    span = 100 / n
+    curkf = []
+    for i, line in enumerate(lines):
+        w = width("HMono", line, 15, 0.4)
+        assert tx + w < 730, line
+        steps = len(line)
+        dl = f"-{cyc - i * cyc / n:g}s"
+        curkf.append(f"@keyframes tcur{i}{{0%{{transform:translateX(0)}}{span*.36:.2f}%,{span*.84:.2f}%{{transform:translateX({w:.1f}px)}}{span*.96:.2f}%,100%{{transform:translateX(0)}}}}")
+        o.append(f'<clipPath id="tc{i}"><rect class="tclip" x="{tx}" y="{ty - 16}" width="{w + 2:.1f}" height="22" '
+                 f'style="transform-origin:{tx}px 0;animation-delay:{dl};animation-timing-function:steps({steps},end)"/></clipPath>')
+        o.append(f'<g class="tline{" first" if i == 0 else ""}" style="animation-delay:{dl}">'
+                 + d.t("HMono", tx, ty, 15, line, "#8FEFFF", 0.4, extra=f' clip-path="url(#tc{i})"')
+                 + f'<rect class="tcur" x="{tx + 2}" y="{ty - 13}" width="8" height="16" fill="{CY}" '
+                 f'style="animation-name:tcur{i},blink;animation-delay:{dl},0s;animation-timing-function:steps({steps},end),steps(1)"/></g>')
+
+    # ---- Now-building card frame (contents: {{NOW_CARD}} from gen-header.py)
+    x0, y0, cw, ch = NOW
+    o.append(f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="#0A1020" fill-opacity=".88" stroke="#1D2A44"/>')
+    o.append(f'<rect class="cardScan" x="{x0 + 1}" y="{y0}" width="{cw - 2}" height="40" fill="url(#scanG)"/>')
+    o.append(f'<rect x="{x0 + 20}" y="{y0}" width="{cw - 40}" height="1.5" fill="url(#hairC)"/>')
+    for px, py, dx, dy in ((x0, y0, 1, 1), (x0 + cw, y0, -1, 1), (x0, y0 + ch, 1, -1), (x0 + cw, y0 + ch, -1, -1)):
+        o.append(f'<path d="M{px + dx * 2} {py + dy * 16} V{py + dy * 2} H{px + dx * 16}" fill="none" stroke="{CY}" stroke-width="1.5" opacity=".7"/>')
+    o.append(f'<g transform="translate({x0 + 24},{y0 + 21})" fill="none" stroke="{CY}" stroke-width="1.4" stroke-linejoin="round">'
+             f'<path d="M1 5 L7 1 L13 5 L13 9 L7 13 L1 9Z"/><path d="M1 5 L7 9 L13 5 M7 9 V13"/></g>')
+    o.append(d.t("HMono", x0 + 46, y0 + 32, 11, "NOW BUILDING", MUTED, 2.6))
+    o.append(f'<rect x="{x0 + 24}" y="{y0 + 50}" width="{cw - 48}" height="1" fill="#1D2A44"/>')
+    o.append("{{NOW_CARD}}")
+
+    # ---- footer HUD: live stats
+    fy0 = fy
+    o.append(f'<rect x="0" y="{fy0}" width="{W}" height="{H - fy0}" fill="#070B16" fill-opacity=".92"/>')
+    o.append(f'<rect x="0" y="{fy0}" width="{W}" height="1" fill="url(#hair)"/>')
+    stats = [("PROFILE VIEWS", "{{VIEWS}}", CY, "eye"), ("FOLLOWERS", "{{FOLLOWERS}}", MG, "user"),
+             ("STARS EARNED", "{{STARS}}", YL, "star"), ("PUBLIC REPOS", "{{REPOS}}", CY, "cube"),
+             ("CONTRIBUTIONS · 1Y", "{{CONTRIB}}", GR, "bolt")]
+    icons = {
+        "eye": '<path d="M1 7 C4 2.2 12 2.2 15 7 C12 11.8 4 11.8 1 7Z" fill="none"/><circle cx="8" cy="7" r="2.2" stroke="none" fill="currentColor"/>',
+        "user": '<circle cx="8" cy="4.2" r="3" fill="none"/><path d="M2 14 C2 9.8 5 8.6 8 8.6 C11 8.6 14 9.8 14 14" fill="none"/>',
+        "star": '<path d="M8 1 L10 5.6 L15 6 L11.2 9.2 L12.4 14 L8 11.3 L3.6 14 L4.8 9.2 L1 6 L6 5.6Z" fill="none" stroke-linejoin="round"/>',
+        "cube": '<path d="M8 1 L14.5 4.5 V11.5 L8 15 L1.5 11.5 V4.5Z M1.5 4.5 L8 8 L14.5 4.5 M8 8 V15" fill="none" stroke-linejoin="round"/>',
+        "bolt": '<path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/>',
+    }
+    cell = (R - L) / len(stats)
+    for k, (lab, val, col, ic) in enumerate(stats):
+        cx = L + k * cell
+        if k:
+            o.append(f'<rect x="{cx - 20:.1f}" y="{fy0 + 26}" width="1" height="36" fill="#1D2A44"/>')
+        o.append(f'<g transform="translate({cx:.1f},{fy0 + 27})" stroke="{col}" color="{col}" stroke-width="1.4" opacity=".9">{icons[ic]}</g>')
+        o.append(d.t("HMono", cx + 24, fy0 + 38, 10, lab, MUTED, 2.2))
+        o.append(f'<text class="HOrbB" x="{cx + 24:.1f}" y="{fy0 + 66}" font-size="22" letter-spacing="1.5" fill="{col}">{val}</text>')
+
+    o.append(f'<rect class="sweep" x="-200" y="0" width="160" height="{fy0}" fill="url(#sweepG)"/>')
+    o.append('</g>')
+    o.append(f'<rect x="{CX0 + .5}" y="1" width="{CX1 - CX0 - 1}" height="{H - 2}" rx="17.5" fill="none" stroke="#1C2740"/>')
+    o.append(f'<rect x="{CX0 + 40}" y="0.5" width="{CX1 - CX0 - 80}" height="1.5" fill="url(#hairC)"/>')
+
+    css = d.css(DYNAMIC) + f"""
+.pulse{{animation:pulse 2.2s ease-in-out infinite}}
+.pt{{animation:rise linear infinite;opacity:0}}
+.floorRun{{animation:floorRun 5s cubic-bezier(.5,0,1,1) infinite;opacity:0}}
+.gC{{animation:gC 8s steps(1) infinite}} .gM{{animation:gM 8s steps(1) infinite}}
+.tclip{{animation:tclip {cyc:g}s infinite}}
+.tline{{animation:tline {cyc:g}s infinite;opacity:0}} .tline.first{{opacity:1}}
+.tcur{{animation-duration:{cyc:g}s,1s;animation-iteration-count:infinite}}
+.cardScan{{animation:cardScan 6s ease-in-out infinite;opacity:0}}
+.sweep{{animation:sweep 12s ease-in-out infinite}}
+@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+@keyframes rise{{0%{{transform:translateY(0);opacity:0}}15%{{opacity:.8}}100%{{transform:translateY(-320px);opacity:0}}}}
+@keyframes floorRun{{0%{{transform:translateY(0);opacity:0}}20%{{opacity:.6}}100%{{transform:translateY(94px);opacity:.1}}}}
+@keyframes gC{{0%,90%,93.5%,100%{{transform:none}}90.5%{{transform:translate(-5px,0)}}91.5%{{transform:translate(3px,-1px)}}92.5%{{transform:translate(-2px,1px)}}}}
+@keyframes gM{{0%,90%,93.5%,100%{{transform:none}}90.5%{{transform:translate(5px,1px)}}91.5%{{transform:translate(-3px,1px)}}92.5%{{transform:translate(2px,-1px)}}}}
+@keyframes tline{{0%,{span - .1:.2f}%{{opacity:1}}{span:.2f}%,100%{{opacity:0}}}}
+@keyframes tclip{{0%{{transform:scaleX(0)}}{span*.36:.2f}%,{span*.84:.2f}%{{transform:scaleX(1)}}{span*.96:.2f}%,100%{{transform:scaleX(0)}}}}
+{chr(10).join(curkf)}
+@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
+@keyframes cardScan{{0%{{transform:translateY(0);opacity:0}}10%{{opacity:1}}60%{{transform:translateY({ch - 40}px);opacity:.6}}70%,100%{{transform:translateY({ch - 40}px);opacity:0}}}}
+@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}
+{REDUCED}"""
+
+    defs = f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".8" cy=".3" r=".5"><stop offset="0" stop-color="{CY}" stop-opacity=".13"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".12" cy=".95" r=".55"><stop offset="0" stop-color="{MG}" stop-opacity=".11"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+<mask id="floorMask" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect x="0" y="{hz}" width="{W}" height="{fy - hz}" fill="url(#fade)"/></mask>
+<linearGradient id="nameFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C8F6FF"/><stop offset="1" stop-color="#3FD8FF"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset="1" stop-color="{CY}" stop-opacity=".06"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="bloom" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{H - 1}" rx="18"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+    alt = "Manikaraj Anburaj — Game Developer, Full-Stack Engineer, Content Creator. Live: what I'm building now."
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">\n'
+           f'<title>{alt}</title>\n{defs}\n' + "\n".join(o) + "\n</svg>\n")
+    open(os.path.join(ROOT, "assets", "header.tpl.svg"), "w", encoding="utf-8").write(svg)
+
+    # advance widths (em) for the live text gen-header.py lays out
+    glyphs = {}
+    for fam, chars in DYNAMIC.items():
+        f = font(fam)
+        cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+        glyphs[fam] = {c: round(hmtx[cmap[ord(c)]][0] / upm, 4) for c in chars if ord(c) in cmap}
+    json.dump(glyphs, open(os.path.join(ROOT, ".github", "scripts", "glyphs.json"), "w", encoding="utf-8"), separators=(",", ":"))
+
+
+# ---------------------------------------------------------------- social buttons
+BRANDS = {
+    "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
+    "email": ("EMAIL", "SAY HELLO", MG, "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"),
+    "portfolio": ("PORTFOLIO", "VIEW WORK", YL, "M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm7.93 7h-3.17a15.6 15.6 0 0 0-1.38-4.3A10.04 10.04 0 0 1 19.93 7zM12 2.04c.83 1.2 1.48 2.9 1.82 4.96h-3.64C10.52 4.94 11.17 3.24 12 2.04zM2.26 14a10.1 10.1 0 0 1 0-4h3.5a17 17 0 0 0 0 4h-3.5zm.81 3h3.17c.3 1.6.77 3.07 1.38 4.3A10.04 10.04 0 0 1 3.07 17zm3.17-10H3.07a10.04 10.04 0 0 1 4.55-4.3C7.01 3.93 6.54 5.4 6.24 7zM12 21.96c-.83-1.2-1.48-2.9-1.82-4.96h3.64c-.34 2.06-.99 3.76-1.82 4.96zM14.18 14H9.82a14.9 14.9 0 0 1 0-4h4.36a14.9 14.9 0 0 1 0 4zm.2 7.3c.61-1.23 1.08-2.7 1.38-4.3h3.17a10.04 10.04 0 0 1-4.55 4.3zM18.24 14a17 17 0 0 0 0-4h3.5a10.1 10.1 0 0 1 0 4h-3.5z"),
+    "youtube": ("YOUTUBE", "WATCH", "#FF4D6D", "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"),
+}
+
+
+def social(key):
+    label, sub, col, icon = BRANDS[key]
+    d = Doc()
+    bw, bh = 300, 64
+    x0, x1 = 6, bw - 6   # 12px gutter between neighbours, 6px to the row edge = header card edge
+    o = [f'<rect x="{x0 + .5}" y="8.5" width="{x1 - x0 - 1}" height="47" rx="11" fill="#0A0F1E" stroke="#1D2A44"/>',
+         f'<rect x="{x0 + 24}" y="8" width="{x1 - x0 - 48}" height="1.5" fill="url(#e)"/>',
+         f'<rect x="{x0 + 12}" y="16" width="32" height="32" rx="8" fill="{col}" fill-opacity=".1" stroke="{col}" stroke-opacity=".35"/>',
+         f'<g transform="translate({x0 + 20},24) scale(.6667)" fill="{col}"><path d="{icon}"/></g>',
+         d.t("HExo", x0 + 58, 30, 14, label, INK, 2.6),
+         d.t("HMono", x0 + 58, 45.5, 10, sub, MUTED, 2.2),
+         f'<g class="arr" transform="translate({x1 - 30},26)" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+         f'<path d="M2 10 L10 2 M4 2 H10 V8"/></g>']
+    css = d.css() + "\n.arr{animation:nudge 3s ease-in-out infinite}@keyframes nudge{0%,70%,100%{transform:translate(" + \
+        f"{x1 - 30}px,26px)}}80%{{transform:translate({x1 - 27}px,23px)}}}}\n" + REDUCED
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{bw}" height="{bh}" viewBox="0 0 {bw} {bh}" role="img" aria-label="{label.title()}">\n'
+           f'<defs><linearGradient id="e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{col}" stop-opacity="0"/>'
+           f'<stop offset=".5" stop-color="{col}" stop-opacity=".8"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>'
+           f'<style><![CDATA[\n{css}\n]]></style></defs>\n' + "\n".join(o) + "\n</svg>\n")
+    open(os.path.join(ROOT, "assets", "ui", f"social-{key}.svg"), "w", encoding="utf-8").write(svg)
+
+
+if __name__ == "__main__":
+    header()
+    for k in BRANDS:
+        social(k)
+    print("ok")

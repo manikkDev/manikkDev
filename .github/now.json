@@ -1,0 +1,8 @@
+{
+  "_help": "Controls the live 'Now building' card in the header. ignore: repos never shown (trailing * = prefix). pin: a repo name to force to the top, or null. titles: optional nicer title/desc per repo.",
+  "ignore": ["swertz-decoded-media", "shorts-kit", "portfolio-web-*"],
+  "pin": null,
+  "titles": {
+    "67-nights-in-the-forest": { "title": "67 Nights in the Forest", "desc": "" }
+  }
+}

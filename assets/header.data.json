@@ -1,0 +1,62 @@
+{
+ "followers": 40,
+ "repos": 42,
+ "stars": 2,
+ "views": "189",
+ "views_date": "2026-12-13",
+ "contrib": 2875,
+ "projects": [
+  {
+   "name": "ae-workbench",
+   "desc": "Personal editing panel for After Effects 2020: one-click actions, cross-project shelf, beat markers, matte, system monitor, local MCP",
+   "title": "AE WORKBENCH",
+   "lang": "JavaScript",
+   "pushed": "2026-12-12T08:58:41Z",
+   "langs": [
+    [
+     "JavaScript",
+     0.7398421369500741
+    ],
+    [
+     "Python",
+     0.16760298587949368
+    ],
+    [
+     "CSS",
+     0.029498302806002786
+    ],
+    [
+     "PowerShell",
+     0.028407223139458006
+    ],
+    [
+     "HTML",
+     0.020437244451339102
+    ],
+    [
+     "C#",
+     0.014018563867312301
+    ],
+    [
+     "Batchfile",
+     0.00019354290632006235
+    ]
+   ],
+   "commits7": 6
+  },
+  {
+   "name": "Throw-Food-for-Anime",
+   "desc": "",
+   "title": "THROW FOOD FOR ANIME",
+   "lang": "Luau",
+   "pushed": "2026-12-09T18:04:20Z"
+  },
+  {
+   "name": "67-nights-in-the-forest",
+   "desc": "",
+   "title": "67 Nights in the Forest",
+   "lang": "Luau",
+   "pushed": "2026-12-08T17:31:17Z"
+  }
+ ]
+}
