@@ -289,7 +289,7 @@ def header():
 
     # advance widths (em) for the live text gen-header.py lays out
     glyphs = {}
-    for fam, chars in DYNAMIC.items():
+    for fam, chars in {**DYNAMIC, "HExo": ASCII, "HOrb": ASCII}.items():
         f = font(fam)
         cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
         glyphs[fam] = {c: round(hmtx[cmap[ord(c)]][0] / upm, 4) for c in chars if ord(c) in cmap}
@@ -574,6 +574,49 @@ def esc_attr(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
+# ---------------------------------------------------------------- featured projects
+QUESTS = [
+    {"slug": "throw-food-for-anime", "repo": "Throw-Food-for-Anime", "num": "01", "tag": "ROBLOX GAME", "accent": "#FF9F43",
+     "title": "Throw Food for Anime",
+     "desc": "Hurl food down a lane of anime worlds. Whoever it lures joins your squad and earns for you: the further you throw, the rarer the hero.",
+     "chips": ["ROBLOX", "LUAU", "ROJO", "KNIT"], "status": "PUBLISHED · PRIVATE BETA", "status_col": "#FF9F43", "cta": "VIEW REPO"},
+    {"slug": "ae-workbench", "repo": "ae-workbench", "num": "02", "tag": "AFTER EFFECTS PANEL", "accent": "#9D8CFF",
+     "title": "AE Workbench",
+     "desc": "My After Effects editing panel: 100+ one-click tools, preset libraries with live previews, beat markers, a local subject matte and a system monitor. Works fully offline.",
+     "chips": ["CEP", "JAVASCRIPT", "PYTHON", "FFMPEG"], "status": "IN DAILY USE", "status_col": "#3DFF7A", "cta": "VIEW REPO"},
+    {"slug": "satya", "repo": "Satya-IPL", "num": "03", "tag": "HACKATHON · FINTECH", "accent": "#3DD68C",
+     "title": "Satya",
+     "desc": "Checks every supplier bill before you pay it: lines up purchase orders, goods receipts, invoices, payments and GST records, then shows what's wrong and the proof.",
+     "chips": ["NEXT.JS", "NODE", "FASTAPI", "NEO4J", "MONGODB"], "status": "LIVE DEMO", "status_col": "#3DD68C", "cta": "VIEW REPO"},
+]
+QUEST_FAMS = ("HExo", "HExoB", "HMono", "HOrbB", "HOrb")
+
+
+def quests():
+    import base64, importlib.util
+    spec = importlib.util.spec_from_file_location("questcard", os.path.join(os.path.dirname(os.path.abspath(__file__)), "questcard.py"))
+    qc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(qc)
+    os.makedirs(os.path.join(ROOT, "assets", "quests"), exist_ok=True)
+    for q in QUESTS:
+        p = dict(q)
+        img = open(os.path.join(ROOT, "assets", "thumbs", q["slug"] + ".jpg"), "rb").read()
+        p["thumb"] = "data:image/jpeg;base64," + base64.b64encode(img).decode()
+        d = Doc()
+        for fam in QUEST_FAMS:
+            d.used[fam].update("…")
+        d.used["HMono"].update(p["tag"] + p["status"] + p["cta"] + "".join(p["chips"]))
+        d.used["HOrbB"].update(p["num"])
+        d.used["HExoB"].update(p["title"].upper())
+        d.used["HExo"].update(p["desc"])
+        svg = qc.frame(qc.body(p, width), d.css(), p["accent"], f'{p["title"]}: {p["desc"]}')
+        open(os.path.join(ROOT, "assets", "quests", q["slug"] + ".svg"), "w", encoding="utf-8").write(svg)
+    # template for the auto-updating 4th card: fonts for any ASCII text, body filled by gen-header.py
+    d = Doc()
+    svg = qc.frame("{{BODY}}", d.css({fam: ASCII for fam in QUEST_FAMS}), CY, "{{ALT}}")
+    open(os.path.join(ROOT, "assets", "quests", "latest.tpl.svg"), "w", encoding="utf-8").write(svg)
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -609,6 +652,7 @@ if __name__ == "__main__":
     header()
     profile()
     arsenal()
+    quests()
     for k in BRANDS:
         social(k)
     print("ok")

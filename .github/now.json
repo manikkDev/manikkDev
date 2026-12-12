@@ -1,8 +1,21 @@
 {
-  "_help": "Controls the live 'Now building' card in the header. ignore: repos never shown (trailing * = prefix). pin: a repo name to force to the top, or null. titles: optional nicer title/desc per repo.",
-  "ignore": ["swertz-decoded-media", "shorts-kit", "portfolio-web-*"],
+  "_help": "Controls the live cards. ignore: repos never shown (trailing * = prefix). pin: force a repo to the top of 'Now building'. featured: hand-picked project cards (the 4th card shows the newest repo not in this list). thumbs: optional thumbnail per repo for the 4th card. titles: nicer title/desc per repo.",
+  "ignore": [
+    "swertz-decoded-media",
+    "shorts-kit",
+    "portfolio-web-*"
+  ],
   "pin": null,
   "titles": {
-    "67-nights-in-the-forest": { "title": "67 Nights in the Forest", "desc": "" }
-  }
+    "67-nights-in-the-forest": {
+      "title": "67 Nights in the Forest",
+      "desc": ""
+    }
+  },
+  "featured": [
+    "Throw-Food-for-Anime",
+    "ae-workbench",
+    "Satya-IPL"
+  ],
+  "thumbs": {}
 }

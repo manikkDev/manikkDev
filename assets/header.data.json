@@ -4,7 +4,7 @@
  "stars": 2,
  "views": "189",
  "views_date": "2026-12-13",
- "contrib": 2874,
+ "contrib": 2879,
  "projects": [
   {
    "name": "ae-workbench",
@@ -58,5 +58,16 @@
    "lang": "Luau",
    "pushed": "2026-12-08T17:31:17Z"
   }
- ]
+ ],
+ "latest": {
+  "name": "67-nights-in-the-forest",
+  "title": "67 Nights in the Forest",
+  "desc": "",
+  "lang": "Luau",
+  "pushed": "2026-12-08T17:31:17Z",
+  "stars": 0,
+  "langs": [
+   "Luau"
+  ]
+ }
 }

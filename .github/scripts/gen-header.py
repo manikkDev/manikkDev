@@ -145,6 +145,18 @@ def collect(now, prev):
     commits = get(f"https://api.github.com/repos/{USER}/{top['name']}/commits?since={since}&per_page=100")
     top["commits7"] = len(commits)
     data["projects"] = projects
+
+    # 4th featured card: newest public repo that isn't one of the hand-picked three
+    featured = set(CONF.get("featured", []))
+    nxt = next((r for r in repos if not r["fork"] and not r["archived"] and not ignored(r["name"])
+                and r["name"] not in featured), None)
+    if nxt:
+        ll = get(f"https://api.github.com/repos/{USER}/{nxt['name']}/languages")
+        tot = sum(ll.values()) or 1
+        data["latest"] = {"name": nxt["name"], "title": CONF.get("titles", {}).get(nxt["name"], {}).get("title") or pretty(nxt["name"]),
+                          "desc": CONF.get("titles", {}).get(nxt["name"], {}).get("desc") or nxt["description"] or "",
+                          "lang": nxt["language"] or "", "pushed": nxt["pushed_at"], "stars": nxt["stargazers_count"],
+                          "langs": [k for k, _ in sorted(ll.items(), key=lambda kv: -kv[1])][:3]}
     return data
 
 
@@ -235,6 +247,38 @@ def card(d, now):
     return "\n".join(o)
 
 
+def render_latest(d, now):
+    """Draws assets/quests/latest.svg and points the README card at the repo."""
+    import base64, re
+    sys.path.insert(0, HERE)
+    import questcard as qc
+    L_ = d.get("latest")
+    if not L_:
+        return
+    pushed = parse(L_["pushed"])
+    hours = (now - pushed).total_seconds() / 3600
+    when = ago(pushed, now)
+    engine = ENGINE.get(L_["lang"], "")
+    chips = list(dict.fromkeys([engine] + [x.upper() for x in L_["langs"]])) if engine else [x.upper() for x in L_["langs"]]
+    desc = L_["desc"] or f"Fresh off the workbench: a {L_['lang'] or 'new'} project I pushed {when.lower()}. This card follows whatever I ship next."
+    p = {"title": L_["title"], "desc": desc, "tag": "LATEST PUSH · AUTO", "num": "04", "accent": CY,
+         "chips": [c for c in chips if c][:5] or ["CODE"],
+         "status": ("PUSHED " + when) if when != "TODAY" else "PUSHED TODAY",
+         "status_col": GR if hours < 24 else AMBER, "cta": "VIEW REPO",
+         "lang_colors": LANG_COLORS[:max(1, len(L_["langs"]))]}
+    thumb = CONF.get("thumbs", {}).get(L_["name"])
+    if thumb and os.path.exists(os.path.join(ROOT, thumb)):
+        p["thumb"] = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(ROOT, thumb), "rb").read()).decode()
+    tpl = open(os.path.join(ROOT, "assets", "quests", "latest.tpl.svg"), encoding="utf-8").read()
+    svg = tpl.replace("{{BODY}}", qc.body(p, width)).replace("{{ALT}}", qc.esc(f"Latest push: {L_['title']}. {desc}"))
+    open(os.path.join(ROOT, "assets", "quests", "latest.svg"), "w", encoding="utf-8").write(svg)
+    readme = os.path.join(ROOT, "README.md")
+    text = open(readme, encoding="utf-8").read()
+    new = re.sub(r'<a href="[^"]*"(><img src="\./assets/quests/latest\.svg)', f'<a href="https://github.com/{USER}/{L_["name"]}"\\1', text)
+    if new != text:
+        open(readme, "w", encoding="utf-8").write(new)
+
+
 def render_profile():
     """Embeds the current GitHub avatar into the profile card (an <img> SVG can't load remote images)."""
     import base64
@@ -270,6 +314,7 @@ def main():
     open(OUT, "w", encoding="utf-8").write(svg)
     json.dump(d, open(STATE, "w", encoding="utf-8"), indent=1)
     render_profile()
+    render_latest(d, now)
     p = d["projects"][0]
     print(f"views={d['views']} followers={d['followers']} stars={d['stars']} repos={d['repos']} "
           f"contrib={d['contrib']} now={p['name']} commits7={p['commits7']}")

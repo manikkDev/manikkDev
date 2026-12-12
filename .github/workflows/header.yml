@@ -11,6 +11,8 @@ on:
       - ".github/now.json"
       - "assets/header.tpl.svg"
       - "assets/profile.tpl.svg"
+      - "assets/quests/latest.tpl.svg"
+      - ".github/scripts/questcard.py"
 
 permissions:
   contents: write
@@ -35,7 +37,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/header.svg assets/header.data.json assets/profile.svg
+          git add assets/header.svg assets/header.data.json assets/profile.svg assets/quests/latest.svg README.md
           if git diff --cached --quiet; then
             echo "no change"
           else
