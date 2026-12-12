@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Telemetry: 2,874 contributions in the last year, 2,707 commits, current streak 9 days, longest 16 days. Top languages: JavaScript 26%, Luau 25%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%">
-<title>Telemetry: 2,874 contributions in the last year, 2,707 commits, current streak 9 days, longest 16 days. Top languages: JavaScript 26%, Luau 25%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Telemetry: 2,874 contributions in the last year, 2,709 commits, current streak 9 days, longest 16 days. Top languages: JavaScript 26%, Luau 25%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%">
+<title>Telemetry: 2,874 contributions in the last year, 2,709 commits, current streak 9 days, longest 16 days. Top languages: JavaScript 26%, Luau 25%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%</title>
 <defs>
 <linearGradient id="fireText" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FFB627"/><stop offset="1" stop-color="#FF4D1C"/></linearGradient>
 <linearGradient id="flOuter" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF2A00"/><stop offset=".6" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".2"/></linearGradient>
@@ -65,7 +65,7 @@
 <rect x="316.0" y="80" width="276.0" height="116" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="334.0" y="80" width="240.0" height="1.5" fill="#FF2BF5" opacity=".7"/>
 <g transform="translate(336.0,100)" stroke="#FF2BF5" color="#FF2BF5" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="none"/><path d="M1 8 H5 M11 8 H15"/></g>
 <text class="HMono" x="360.0" y="112.5" font-size="12.5" letter-spacing="2" fill="#9AA9C2">TOTAL COMMITS</text>
-<text class="HOrbB" x="336.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#FF2BF5">2,707</text>
+<text class="HOrbB" x="336.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#FF2BF5">2,709</text>
 <text class="HMono" x="336.0" y="180.0" font-size="12" letter-spacing="1.2" fill="#7D8CA6">32 PULL REQUESTS</text>
 <rect x="608.0" y="80" width="276.0" height="116" rx="12" fill="#140A0A" fill-opacity=".92" stroke="#FF6A2A" stroke-opacity=".55"/>
 <rect class="fireGlow" x="609.0" y="81" width="274.0" height="114" rx="11" fill="url(#fireBed)"/>
