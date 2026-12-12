@@ -4,7 +4,7 @@ import json, os, sys, urllib.request, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL = os.path.join(ROOT, "assets", "telemetry.tpl.svg")
-OUT = os.path.join(ROOT, "assets", "telemetry.svg")
+OUT = os.path.join(ROOT, "assets", "telemetry-dashboard.svg")
 SEED = os.path.join(ROOT, ".github", "scripts", "telemetry-seed.json")
 USER = "manikkDev"
 

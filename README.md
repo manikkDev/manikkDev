@@ -99,7 +99,7 @@
 <div align="center">
 
 <!-- Generated daily by .github/workflows/telemetry.yml -->
-<img src="./assets/telemetry.svg?v=2" width="100%" alt="Telemetry: contributions, commits, streaks, weekly activity and languages"/>
+<img src="./assets/telemetry-dashboard.svg" width="100%" alt="Telemetry: contributions, commits, streaks, weekly activity and languages"/>
 
 <!-- Generated daily by .github/workflows/snake.yml (Platane/snk, framed by wrap-snake.py) -->
 <img src="./assets/snake.svg" width="100%" alt="Contribution snake game eating a year of commits"/>
