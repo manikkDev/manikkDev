@@ -79,32 +79,11 @@
 
 ## `04` ACHIEVEMENTS
 
-<!-- TODO: fill hackathon names, organizers, dates and project names -->
+<div align="center">
 
-<table>
-<tr>
-<td align="center" width="25%">
-<img src="https://img.shields.io/badge/UNLOCKED-FFD700?style=for-the-badge&labelColor=0A0A0A" alt=""/><br/><br/>
-<b>Hackathon Winner I</b><br/>
-<sub>TODO: [HACKATHON_NAME] · [ORGANIZER]<br/>[MONTH YEAR] · Project: [PROJECT]</sub>
-</td>
-<td align="center" width="25%">
-<img src="https://img.shields.io/badge/UNLOCKED-FFD700?style=for-the-badge&labelColor=0A0A0A" alt=""/><br/><br/>
-<b>Hackathon Winner II</b><br/>
-<sub>TODO: [HACKATHON_NAME] · [ORGANIZER]<br/>[MONTH YEAR] · Project: [PROJECT]</sub>
-</td>
-<td align="center" width="25%">
-<img src="https://img.shields.io/badge/UNLOCKED-39FF14?style=for-the-badge&labelColor=0A0A0A" alt=""/><br/><br/>
-<b>Full-Stack Shipper</b><br/>
-<sub>10+ paired frontend / backend repos<br/>delivered end-to-end</sub>
-</td>
-<td align="center" width="25%">
-<img src="https://img.shields.io/badge/IN%20PROGRESS-00F5FF?style=for-the-badge&labelColor=0A0A0A" alt=""/><br/><br/>
-<b>Forest Survivor</b><br/>
-<sub>Ship 67 Nights in the Forest<br/>to public Roblox</sub>
-</td>
-</tr>
-</table>
+<a href="https://www.linkedin.com/posts/manikaraj-anburaj-4550ba354_hackathon-innovationpitchleague-siesgst-ugcPost-7517262848750899202-9rKq"><img src="./assets/trophies/ipl-2026.svg" width="33.33%" alt="1st place, Innovation Pitch League 2026 (IET On Campus, SIES GST): built Satya"/></a><a href="https://www.linkedin.com/posts/manikaraj-anburaj-4550ba354_hackathon-federatedlearning-fintech-ugcPost-7510357587889111042-80pr"><img src="./assets/trophies/enigma-5.svg" width="33.33%" alt="1st place, Enigma 5.0 National Level Hackathon (CSI, SIES GST): built Arth Saathi"/></a><a href="https://www.linkedin.com/posts/manikaraj-anburaj-4550ba354_codecraftors-hackathonjourney-ai-ugcPost-7445099501784104961-jpjv"><img src="./assets/trophies/codecrafters-3.svg" width="33.33%" alt="1st place, CodeCrafters 3.0 (Coding Club, SCOE): built Flow Guardian"/></a>
+
+</div>
 
 <br/>
 

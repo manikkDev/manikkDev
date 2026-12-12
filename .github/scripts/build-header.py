@@ -119,7 +119,7 @@ def header():
     lines = [
         "Building games in Roblox, Unity & Unreal Engine",
         "Shipping full-stack products with React, Node & TS",
-        "3× winner · CodeCraftors · Enigma · Pitch League",
+        "3× winner · CodeCrafters · Enigma · Pitch League",
         "Jr. Game Co-ordinator @ SIES GST",
         "Editing & motion design on YouTube · @swertzyt",
     ]
@@ -617,6 +617,131 @@ def quests():
     open(os.path.join(ROOT, "assets", "quests", "latest.tpl.svg"), "w", encoding="utf-8").write(svg)
 
 
+# ---------------------------------------------------------------- achievements
+GOLD = "#FFD23F"
+TROPHIES = [
+    {"slug": "ipl-2026", "photo": "ipl-2026.jpg", "place": "1ST PLACE", "date": "OCT 2026",
+     "title": "Innovation Pitch League 2026", "org": "IET ON CAMPUS · SIES GST",
+     "project": "Satya", "desc": "An evidence-led workspace that reconciles purchase orders, invoices, delivery receipts and payments that disagree, and shows the proof.",
+     "chips": [("6-HOUR", GOLD), ("FINTECH", "#3DD68C")], "team": "TEAM KKR", "featured": "03"},
+    {"slug": "enigma-5", "photo": "enigma-5.jpg", "place": "1ST PLACE", "date": "SEP 2026",
+     "title": "Enigma 5.0 National Hackathon", "org": "CSI · SIES GST",
+     "project": "Arth Saathi", "desc": "A federated-learning platform where banks train fraud and risk models together while raw customer data never leaves each bank.",
+     "chips": [("NATIONAL LEVEL", GOLD), ("FINTECH", "#3DD68C")], "team": "TEAM CYBERPOOKIES"},
+    {"slug": "codecrafters-3", "photo": "codecrafters-3.jpg", "place": "1ST PLACE", "date": "APR 2026",
+     "title": "CodeCrafters 3.0", "org": "CODING CLUB · SCOE",
+     "project": "Flow Guardian", "desc": "An offline-first tool that reads webcam, keyboard and app activity on-device to detect focus, confusion and fatigue in real time.",
+     "chips": [("24-HOUR", GOLD), ("AI / ML", MG)], "team": "TEAM OM SAI MITRA MANDAL"},
+]
+TROPHY_ICON = "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"
+
+
+def trophies():
+    import base64
+    TW, TCH = 400, 600
+    X0, X1, PAD = 6, 394, 22
+    PH = 260
+    inner = X1 - X0 - 2 * PAD
+    xl = X0 + PAD
+
+    def wrap_lines(fam, text, size, ls, maxw, nmax):
+        lines = [""]
+        for w in text.split():
+            trial = (lines[-1] + " " + w).strip()
+            if width(fam, trial, size, ls) <= maxw or not lines[-1]:
+                lines[-1] = trial
+            else:
+                lines.append(w)
+        assert len(lines) <= nmax, (text, lines)
+        return lines
+
+    for tr in TROPHIES:
+        d = Doc()
+        o = []
+        img = base64.b64encode(open(os.path.join(ROOT, "assets", "trophies", tr["photo"]), "rb").read()).decode()
+        o.append(f'<rect x="{X0}" y="0.5" width="{X1 - X0}" height="{TCH - 1}" rx="16" fill="#0A1020"/>')
+        o.append('<g clip-path="url(#ph)">'
+                 f'<image href="data:image/jpeg;base64,{img}" x="{X0}" y="0.5" width="{X1 - X0}" height="{PH}" preserveAspectRatio="xMidYMid slice"/>'
+                 f'<rect x="{X0}" y="{PH - 110}" width="{X1 - X0}" height="110" fill="url(#fade)"/>'
+                 f'<rect class="shine" x="{X0 - 140}" y="0" width="120" height="{PH}" fill="url(#shineG)"/></g>')
+        o.append(f'<rect x="{X0}" y="{PH}" width="{X1 - X0}" height="2" fill="url(#goldLine)"/>')
+
+        # place badge (solid gold) + date
+        pw = width("HMono", tr["place"], 12.5, 1.8) + 46
+        o.append(f'<rect x="{X0 + 14}" y="14" width="{pw:.1f}" height="30" rx="8" fill="{GOLD}"/>')
+        o.append(f'<g transform="translate({X0 + 24},20) scale(.75)" fill="none" stroke="#1A1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TROPHY_ICON}"/></g>')
+        o.append(d.t("HMono", X0 + 46, 34, 12.5, tr["place"], "#1A1300", 1.8, extra=' font-weight="700"'))
+        dw = width("HMono", tr["date"], 12, 1.6) + 22
+        o.append(f'<rect x="{X1 - 14 - dw:.1f}" y="14" width="{dw:.1f}" height="30" rx="8" fill="#060914" fill-opacity=".82" stroke="#ffffff" stroke-opacity=".2"/>')
+        o.append(d.t("HMono", X1 - 14 - dw / 2, 33.5, 12, tr["date"], INK, 1.6, "middle"))
+
+        # title / organiser
+        tl = wrap_lines("HExoB", tr["title"].upper(), 21, 0.8, inner, 2)
+        y = PH + 42 + 26 * (2 - len(tl))   # bottom-align titles so every card's rows line up
+        for line in tl:
+            o.append(d.t("HExoB", xl, y, 21, line, INK, 0.8))
+            y += 26
+        o.append(d.t("HMono", xl, y - 2, 12.5, tr["org"], GOLD, 1.8))
+        y += 20
+        o.append(f'<rect x="{xl}" y="{y}" width="{inner}" height="1" fill="#1D2A44"/>')
+        y += 28
+        o.append(d.t("HMono", xl, y, 11.5, "BUILT", MUTED, 2.4))
+        o.append(d.t("HExoB", xl + 56, y + 1, 17, tr["project"], INK, 0.4))
+        if tr.get("featured"):
+            fx = xl + 56 + width("HExoB", tr["project"], 17, 0.4) + 10
+            lab = f"SEE PROJECT {tr['featured']}"
+            fw = width("HMono", lab, 10.5, 1.2) + 16
+            o.append(f'<rect x="{fx:.1f}" y="{y - 13}" width="{fw:.1f}" height="19" rx="5" fill="#3DD68C" fill-opacity=".1" stroke="#3DD68C" stroke-opacity=".45"/>')
+            o.append(d.t("HMono", fx + 8, y + 0.5, 10.5, lab, "#3DD68C", 1.2))
+        y += 26
+        for line in wrap_lines("HExo", tr["desc"], 14.5, 0.2, inner, 4):
+            o.append(d.t("HExo", xl, y, 14.5, line, "#9AA9C2", 0.2))
+            y += 21
+
+        cy = TCH - 104
+        x = xl
+        for c, col in tr["chips"]:
+            cw = width("HMono", c, 12, 1.2) + 20
+            o.append(f'<rect x="{x:.1f}" y="{cy}" width="{cw:.1f}" height="26" rx="6" fill="{col}" fill-opacity=".09" stroke="{col}" stroke-opacity=".42"/>')
+            o.append(d.t("HMono", x + 10, cy + 17.5, 12, c, "#D3DEEF", 1.2))
+            x += cw + 8
+        assert x <= xl + inner + 8, tr["chips"]
+
+        fy = TCH - 50
+        o.append(f'<rect x="{xl}" y="{fy - 22}" width="{inner}" height="1" fill="#1D2A44"/>')
+        o.append(f'<g transform="translate({xl},{fy}) scale(.68)" fill="none" stroke="{MUTED}" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a5 5 0 0 0-3-4.6"/></g>')
+        team = tr["team"]
+        cta = "VIEW POST"
+        room = inner - 22 - width("HMono", cta, 12, 1.6) - 40
+        size = 12
+        while width("HMono", team, size, 1.2) > room and size > 10.5:
+            size -= 0.5
+        assert width("HMono", team, size, 1.2) <= room, team
+        o.append(d.t("HMono", xl + 22, fy + 12.5, size, team, MUTED, 1.2))
+        o.append(d.t("HMono", xl + inner - 20, fy + 12.5, 12, cta, GOLD, 1.6, "end"))
+        o.append(f'<g transform="translate({xl + inner - 12},{fy + 2})" fill="none" stroke="{GOLD}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10 L11 0 M4 0 H11 V7"/></g>')
+        o.append(f'<rect x="{X0 + .5}" y="1" width="{X1 - X0 - 1}" height="{TCH - 2}" rx="15.5" fill="none" stroke="#2A2A1C"/>')
+        o.append(f'<rect x="{X0 + 30}" y="0.5" width="{X1 - X0 - 60}" height="1.5" fill="url(#goldLine)"/>')
+
+        css = d.css() + f"""
+.shine{{animation:shine 6s ease-in-out infinite}}
+@keyframes shine{{0%,55%{{transform:translateX(0) skewX(-18deg)}}85%,100%{{transform:translateX(560px) skewX(-18deg)}}}}
+{REDUCED}"""
+        defs = f"""<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1020" stop-opacity="0"/><stop offset="1" stop-color="#0A1020" stop-opacity=".9"/></linearGradient>
+<linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{GOLD}" stop-opacity="0"/><stop offset=".5" stop-color="{GOLD}"/><stop offset="1" stop-color="#FF9F43" stop-opacity="0"/></linearGradient>
+<linearGradient id="shineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4C2" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="ph"><path d="M{X0} {PH} V16 Q{X0} 0.5 {X0 + 16} 0.5 H{X1 - 16} Q{X1} 0.5 {X1} 16 V{PH} Z"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+        alt = f'{tr["place"].title()}, {tr["title"]} ({tr["org"].title()}, {tr["date"].title()}): built {tr["project"]}. {tr["desc"]}'
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TCH}" viewBox="0 0 {TW} {TCH}" role="img" aria-label="{esc_attr(alt)}">\n'
+               f'<title>{esc_attr(alt)}</title>\n{defs}\n' + "\n".join(o) + "\n</svg>\n")
+        open(os.path.join(ROOT, "assets", "trophies", tr["slug"] + ".svg"), "w", encoding="utf-8").write(svg)
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -653,6 +778,7 @@ if __name__ == "__main__":
     profile()
     arsenal()
     quests()
+    trophies()
     for k in BRANDS:
         social(k)
     print("ok")
