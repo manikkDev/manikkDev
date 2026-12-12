@@ -40,7 +40,7 @@
 
 ## `02` ARSENAL
 
-<img src="./assets/arsenal.svg" width="100%" alt="tech arsenal loadout"/>
+<img src="./assets/arsenal.svg" width="100%" alt="Tech arsenal — Game dev: Roblox Studio, Unity, Unreal Engine, Godot, Blender, Three.js. Languages: Luau, C#, C++, TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS, Vite, shadcn/ui, Framer Motion. Backend: Node.js, Express, MongoDB, Firebase, MySQL, Redis. Video &amp; design: After Effects, Premiere Pro, DaVinci Resolve, Remotion, Figma, CapCut. Tooling: Git, GitHub Actions, Docker, Vercel, VS Code, Postman."/>
 
 <br/>
 

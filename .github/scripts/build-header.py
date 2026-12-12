@@ -431,6 +431,149 @@ def profile():
     open(os.path.join(ROOT, "assets", "profile.tpl.svg"), "w", encoding="utf-8").write(svg)
 
 
+# ---------------------------------------------------------------- arsenal
+OR, VI = "#FF9F43", "#9D7BFF"
+ARSENAL = [
+    ("GAME DEV", CY, [("roblox", "Roblox Studio"), ("unity", "Unity"), ("unrealengine", "Unreal Engine"),
+                      ("godotengine", "Godot"), ("blender", "Blender"), ("threedotjs", "Three.js")]),
+    ("LANGUAGES", MG, [("lua", "Luau"), ("_csharp", "C#"), ("cplusplus", "C++"),
+                       ("typescript", "TypeScript"), ("javascript", "JavaScript"), ("python", "Python")]),
+    ("FRONTEND", YL, [("react", "React"), ("nextdotjs", "Next.js"), ("tailwindcss", "Tailwind CSS"),
+                      ("vite", "Vite"), ("shadcnui", "shadcn/ui"), ("framer", "Framer Motion")]),
+    ("BACKEND & DATA", GR, [("nodedotjs", "Node.js"), ("express", "Express"), ("mongodb", "MongoDB"),
+                            ("firebase", "Firebase"), ("mysql", "MySQL"), ("redis", "Redis")]),
+    ("VIDEO & DESIGN", OR, [("_ae", "After Effects"), ("_pr", "Premiere Pro"), ("_resolve", "DaVinci Resolve"),
+                            ("_remotion", "Remotion"), ("figma", "Figma"), ("_capcut", "CapCut")]),
+    ("TOOLING", VI, [("git", "Git"), ("githubactions", "GitHub Actions"), ("docker", "Docker"),
+                     ("vercel", "Vercel"), ("visualstudiocode", "VS Code"), ("postman", "Postman")]),
+]
+
+
+def lift(hexc):
+    """Brightens brand colours too dark to read on the navy background."""
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (0, 2, 4))
+    lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+    if lum >= 0.38:
+        return f"#{hexc}"
+    k = 0.38 - lum + 0.25
+    mix = lambda c: round(c + (255 - c) * min(k, .85))
+    return f"#{mix(r):02X}{mix(g):02X}{mix(b):02X}"
+
+
+def tool_icon(d, key, x, y, s):
+    """Icon at (x,y) sized s (24-unit art). Returns (svg, colour)."""
+    k = s / 24
+    if key in ("_ae", "_pr", "_capcut"):
+        lab, col, bg = {"_ae": ("Ae", "#9999FF", "#00005B"), "_pr": ("Pr", "#EA77FF", "#2A0634"),
+                        "_capcut": ("Cc", "#E8F1FF", "#111111")}[key]
+        d.used["HExoB"].update(lab)
+        return (f'<g transform="translate({x},{y}) scale({k:.4f})"><rect x="1" y="1" width="22" height="22" rx="5" fill="{bg}" stroke="{col}" stroke-width="1.4"/>'
+                f'<text class="HExoB" x="12" y="16.3" font-size="11.5" text-anchor="middle" fill="{col}">{lab}</text></g>'), col
+    if key == "_csharp":
+        d.used["HExoB"].update("C#")
+        return (f'<g transform="translate({x},{y}) scale({k:.4f})"><path d="M12 1 L21.5 6.5 V17.5 L12 23 L2.5 17.5 V6.5Z" fill="#9B4F96"/>'
+                f'<text class="HExoB" x="12" y="16" font-size="10" text-anchor="middle" fill="#fff">C#</text></g>'), "#C27BC0"
+    if key == "_resolve":
+        return (f'<g transform="translate({x},{y}) scale({k:.4f})" fill-opacity=".9"><circle cx="12" cy="7.5" r="5.5" fill="#F7A325"/>'
+                f'<circle cx="7" cy="16" r="5.5" fill="#3FC1C9"/><circle cx="17" cy="16" r="5.5" fill="#E8536B"/></g>'), "#F7A325"
+    if key == "_remotion":
+        return (f'<g transform="translate({x},{y}) scale({k:.4f})" stroke-linejoin="round"><path d="M5 3.5 L20 12 L5 20.5Z" fill="#0B84F3" stroke="#0B84F3" stroke-width="2.4"/>'
+                f'<path d="M3 6.5 L14.5 13 L3 19.5" fill="none" stroke="#7CC4FF" stroke-width="1.6"/></g>'), "#0B84F3"
+    ic = ICONS[key]
+    col = lift(ic["hex"])
+    return f'<g transform="translate({x},{y}) scale({k:.4f})" fill="{col}"><path d="{ic["path"]}"/></g>', col
+
+
+def arsenal():
+    global ICONS
+    ICONS = json.load(open(os.path.join(ROOT, "si-icons.json"), encoding="utf-8"))
+    d = Doc()
+    o = []
+    AH = 552
+    o.append(f'<rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{AH - 1}" rx="18" fill="url(#bg)"/>')
+    o.append('<g clip-path="url(#card)">')
+    o.append(f'<rect width="{W}" height="{AH}" fill="url(#dots)"/><rect width="{W}" height="{AH}" fill="url(#gC)"/><rect width="{W}" height="{AH}" fill="url(#gM)"/>')
+
+    total = sum(len(t) for _, _, t in ARSENAL)
+    TL, TR = 42, W - 42
+    o.append(f'<g transform="translate({TL},30)"><rect x="0" y="0" width="12" height="12" rx="2" fill="none" stroke="{CY}" stroke-width="1.4"/>'
+             f'<rect x="3.5" y="3.5" width="5" height="5" fill="{CY}"/></g>')
+    o.append(d.t("HMono", TL + 22, 41, 12.5, "LOADOUT", MUTED, 3))
+    o.append(d.t("HMono", TL + 22 + width("HMono", "LOADOUT", 12.5, 3) + 12, 41, 12.5, "/  EQUIPPED TECH", DIM, 3))
+    o.append(d.t("HMono", TR, 41, 12.5, "SLOTS EQUIPPED", MUTED, 3, "end"))
+    o.append(d.t("HMono", TR - width("HMono", "SLOTS EQUIPPED", 12.5, 3) - 10, 41, 13.5, f"{total}", CY, 2, "end"))
+    o.append(f'<rect x="{TL}" y="60" width="{TR - TL}" height="1" fill="url(#hair)"/>')
+
+    px0, gap = 24, 16
+    pw = (W - 2 * px0 - 2 * gap) / 3
+    ph = 214
+    slot = 0
+    for idx, (title, col, tools) in enumerate(ARSENAL):
+        c, rw = idx % 3, idx // 3
+        x0 = px0 + c * (pw + gap)
+        y0 = 80 + rw * (ph + gap)
+        o.append(f'<rect x="{x0:.1f}" y="{y0}" width="{pw:.1f}" height="{ph}" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/>')
+        o.append(f'<rect x="{x0 + 18:.1f}" y="{y0}" width="{pw - 36:.1f}" height="1.5" fill="{col}" opacity=".7"/>')
+        for qx, qy, dx, dy in ((x0, y0, 1, 1), (x0 + pw, y0, -1, 1)):
+            o.append(f'<path d="M{qx + dx * 2:.1f} {qy + dy * 12} V{qy + dy * 2} H{qx + dx * 12:.1f}" fill="none" stroke="{col}" stroke-width="1.5" opacity=".8"/>')
+        o.append(f'<rect x="{x0 + 14:.1f}" y="{y0 + 21}" width="4" height="14" rx="1" fill="{col}"/>')
+        o.append(d.t("HMono", x0 + 26, y0 + 33, 13.5, title, INK, 3))
+        o.append(d.t("HMono", x0 + pw - 14, y0 + 33, 12.5, f"{len(tools):02d}", col, 1.5, "end"))
+        o.append(f'<rect x="{x0 + 14:.1f}" y="{y0 + 48}" width="{pw - 28:.1f}" height="1" fill="#1D2A44"/>')
+
+        inner = pw - 28
+        cw, chh, cg = (inner - 8) / 2, 44, 8
+        for i, (key, name) in enumerate(tools):
+            cx = x0 + 14 + (i % 2) * (cw + 8)
+            cy = y0 + 62 + (i // 2) * (chh + cg)
+            icon, icol = tool_icon(d, key, cx + 10, cy + 10, 24)
+            o.append(f'<rect x="{cx:.1f}" y="{cy}" width="44" height="44" rx="10" fill="#0D1528" stroke="#22324F"/>')
+            o.append(f'<rect class="eq" x="{cx:.1f}" y="{cy}" width="44" height="44" rx="10" fill="none" stroke="{col}" stroke-width="1.5" style="animation-delay:{slot * 0.11:.2f}s"/>')
+            o.append(icon)
+            nsize = 15
+            while width("HExo", name, nsize, 0.3) > cw - 57 and nsize > 14:
+                nsize -= 0.5
+            assert width("HExo", name, nsize, 0.3) <= cw - 56, name
+            o.append(d.t("HExo", cx + 55, cy + 27.5, nsize, name, "#DCE6F5", 0.3))
+            slot += 1
+
+    o.append(f'<rect class="sweep" x="-200" y="0" width="160" height="{AH}" fill="url(#sweepG)"/>')
+    o.append('</g>')
+    o.append(f'<rect x="{CX0 + .5}" y="1" width="{CX1 - CX0 - 1}" height="{AH - 2}" rx="17.5" fill="none" stroke="#1C2740"/>')
+    o.append(f'<rect x="{CX0 + 40}" y="0.5" width="{CX1 - CX0 - 80}" height="1.5" fill="url(#hairC)"/>')
+
+    cyc = slot * 0.11 + 2.5
+    css = d.css() + f"""
+.eq{{animation:eq {cyc:.2f}s ease-out infinite;opacity:0}}
+.sweep{{animation:sweep 12s ease-in-out infinite}}
+@keyframes eq{{0%{{opacity:0}}4%{{opacity:.9}}18%,100%{{opacity:0}}}}
+@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}
+{REDUCED}"""
+    defs = f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".15" cy=".2" r=".5"><stop offset="0" stop-color="{CY}" stop-opacity=".10"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".9" cy=".95" r=".5"><stop offset="0" stop-color="{MG}" stop-opacity=".08"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{AH - 1}" rx="18"/></clipPath>
+<style><![CDATA[
+{css}
+]]></style>
+</defs>"""
+    names = "; ".join(f"{t.title()}: " + ", ".join(n for _, n in tools) for t, _, tools in ARSENAL)
+    alt = esc_attr(f"Tech arsenal. {names}")
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{AH}" viewBox="0 0 {W} {AH}" role="img" aria-label="{alt}">\n'
+           f'<title>{alt}</title>\n{defs}\n' + "\n".join(o) + "\n</svg>\n")
+    open(os.path.join(ROOT, "assets", "arsenal.svg"), "w", encoding="utf-8").write(svg)
+    return alt
+
+
+def esc_attr(s):
+    return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -465,6 +608,7 @@ def social(key):
 if __name__ == "__main__":
     header()
     profile()
+    arsenal()
     for k in BRANDS:
         social(k)
     print("ok")
