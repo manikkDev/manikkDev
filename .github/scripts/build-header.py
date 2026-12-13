@@ -835,6 +835,97 @@ def snake_tpl():
     open(os.path.join(ROOT, "assets", "snake.tpl.svg"), "w", encoding="utf-8").write(svg)
 
 
+# ---------------------------------------------------------------- contact
+def _card_defs(h, extra=""):
+    return f"""<linearGradient id="bg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#070A14"/><stop offset=".6" stop-color="#0B0A1C"/><stop offset="1" stop-color="#06070E"/></linearGradient>
+<radialGradient id="gC" cx=".15" cy=".2" r=".5"><stop offset="0" stop-color="{CY}" stop-opacity=".11"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gM" cx=".9" cy=".95" r=".5"><stop offset="0" stop-color="{MG}" stop-opacity=".09"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9DB8FF" fill-opacity=".08"/></pattern>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".3" stop-color="{CY}" stop-opacity=".35"/><stop offset=".7" stop-color="{MG}" stop-opacity=".35"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="hairC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}" stop-opacity=".9"/><stop offset="1" stop-color="{MG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="nameFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C8F6FF"/><stop offset="1" stop-color="#3FD8FF"/></linearGradient>
+<linearGradient id="magFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7BF8"/><stop offset="1" stop-color="{MG}"/></linearGradient>
+<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="bloom" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<clipPath id="card"><rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{h - 1}" rx="18"/></clipPath>{extra}"""
+
+
+def _wrap(o, h, d, css_extra, alt, extra_defs=""):
+    css = d.css() + css_extra + f"\n.pulse{{animation:pulse 2.2s ease-in-out infinite}}\n.blink{{animation:blink 1.1s steps(1) infinite}}\n.sweep{{animation:sweep 12s ease-in-out infinite}}\n@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}\n@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}\n@keyframes sweep{{0%{{transform:translateX(0) skewX(-16deg)}}35%,100%{{transform:translateX(1500px) skewX(-16deg)}}}}\n{REDUCED}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{esc_attr(alt)}">\n'
+            f'<title>{esc_attr(alt)}</title>\n<defs>{_card_defs(h, extra_defs)}\n<style><![CDATA[\n{css}\n]]></style></defs>\n' + "\n".join(o) + "\n</svg>\n")
+
+
+def _frame_open(h):
+    return [f'<rect x="{CX0}" y="0.5" width="{CX1 - CX0}" height="{h - 1}" rx="18" fill="url(#bg)"/>', '<g clip-path="url(#card)">',
+            f'<rect width="{W}" height="{h}" fill="url(#dots)"/><rect width="{W}" height="{h}" fill="url(#gC)"/><rect width="{W}" height="{h}" fill="url(#gM)"/>']
+
+
+def _frame_close(h):
+    return [f'<rect class="sweep" x="-200" y="0" width="160" height="{h}" fill="url(#sweepG)"/>', '</g>',
+            f'<rect x="{CX0 + .5}" y="1" width="{CX1 - CX0 - 1}" height="{h - 2}" rx="17.5" fill="none" stroke="#1C2740"/>',
+            f'<rect x="{CX0 + 40}" y="0.5" width="{CX1 - CX0 - 80}" height="1.5" fill="url(#hairC)"/>']
+
+
+def contact():
+    d = Doc()
+    h = 352
+    o = _frame_open(h)
+    TL, TR = 42, W - 42
+    o.append(f'<g transform="translate({TL},30)" fill="none" stroke="{CY}" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="4" r="3"/><circle cx="11" cy="4" r="3"/><path d="M-1 13 C0 9 8 9 8 13 M6 13 C7 9 15 9 16 13"/></g>')
+    o.append(d.t("HMono", TL + 26, 41, 12.5, "CO-OP LOBBY", MUTED, 3))
+    o.append(d.t("HMono", TL + 26 + width("HMono", "CO-OP LOBBY", 12.5, 3) + 12, 41, 12.5, "/  OPEN FOR PLAYERS", DIM, 3))
+    o.append(d.t("HMono", TR, 41, 12.5, "ACCEPTING INVITES", GR, 3, "end"))
+    o.append(f'<circle class="pulse" cx="{TR - width("HMono", "ACCEPTING INVITES", 12.5, 3) - 12:.1f}" cy="37" r="3.6" fill="{GR}"/>')
+    o.append(f'<rect x="{TL}" y="60" width="{TR - TL}" height="1" fill="url(#hair)"/>')
+
+    # left: headline + pitch + where/when
+    L0 = 64
+    o.append(f'<rect x="{L0}" y="99" width="18" height="2" fill="{MG}"/>')
+    o.append(d.t("HMono", L0 + 28, 104, 13.5, "PLAYER 2 · JOIN THE PARTY", MG, 4))
+    for txt, y, fill in (("LET'S BUILD", 160, "url(#nameFill)"), ("SOMETHING PLAYABLE", 214, "url(#magFill)")):
+        size = 46
+        while width("HOrb", txt, size, 3) > 640:
+            size -= 1
+        d.used["HOrb"].update(txt)
+        o.append(f'<text class="HOrb" x="{L0}" y="{y}" font-size="{size}" letter-spacing="3" fill="{CY if y == 160 else MG}" opacity=".45" filter="url(#bloom)">{txt.replace("&", "&amp;")}</text>')
+        o.append(f'<text class="HOrb" x="{L0}" y="{y}" font-size="{size}" letter-spacing="3" fill="{fill}">{txt.replace("&", "&amp;")}</text>')
+    pitch = ["Open to game development roles, full-stack contracts,", "hackathon teams and collaborations."]
+    for i, line in enumerate(pitch):
+        o.append(d.t("HExo", L0, 252 + i * 25, 17.5, line, "#B7CCEA", 0.3))
+    # info line
+    iy = 318
+    o.append(f'<g transform="translate({L0},{iy - 12})" fill="none" stroke="{CY}" stroke-width="1.4"><path d="M7 1 a5 5 0 0 1 5 5 c0 4 -5 9 -5 9 s-5 -5 -5 -9 a5 5 0 0 1 5 -5z"/><circle cx="7" cy="6" r="1.6"/></g>')
+    o.append(d.t("HMono", L0 + 22, iy, 12.5, "NAVI MUMBAI, INDIA", MUTED, 2))
+    x2 = L0 + 22 + width("HMono", "NAVI MUMBAI, INDIA", 12.5, 2) + 22
+    o.append(f'<g transform="translate({x2},{iy - 12})" fill="none" stroke="{CY}" stroke-width="1.4"><circle cx="7" cy="7" r="6"/><path d="M7 3.5 V7 L9.5 8.5" stroke-linecap="round"/></g>')
+    o.append(d.t("HMono", x2 + 22, iy, 12.5, "IST · UTC+5:30", MUTED, 2))
+
+    # right: party slots
+    px0, py0, pw, ph = 772, 84, 364, 248
+    o.append(f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="14" fill="#0A1020" fill-opacity=".88" stroke="#1D2A44"/>')
+    o.append(f'<rect x="{px0 + 20}" y="{py0}" width="{pw - 40}" height="1.5" fill="url(#hairC)"/>')
+    for qx, qy, dx, dy in ((px0, py0, 1, 1), (px0 + pw, py0, -1, 1), (px0, py0 + ph, 1, -1), (px0 + pw, py0 + ph, -1, -1)):
+        o.append(f'<path d="M{qx + dx * 2} {qy + dy * 16} V{qy + dy * 2} H{qx + dx * 16}" fill="none" stroke="{CY}" stroke-width="1.5" opacity=".7"/>')
+    o.append(d.t("HMono", px0 + 24, py0 + 33, 12.5, "PARTY SLOTS", MUTED, 2.6))
+    o.append(d.t("HMono", px0 + pw - 24, py0 + 33, 12.5, "4 OPEN", GR, 2, "end"))
+    o.append(f'<rect x="{px0 + 24}" y="{py0 + 48}" width="{pw - 48}" height="1" fill="#1D2A44"/>')
+    slots = [("GAME DEV ROLES", CY, '<path d="M4 8 h16 a4 4 0 0 1 4 4 l1 5 a2.5 2.5 0 0 1 -4.3 2 L18 16 H6 l-2.7 3 A2.5 2.5 0 0 1 -1 17 l1 -5 a4 4 0 0 1 4 -4z M7 11 v4 M5 13 h4" transform="scale(.75) translate(2,0)"/>'),
+             ("FULL-STACK CONTRACTS", MG, '<path d="M6 4 L1 10 L6 16 M14 4 L19 10 L14 16 M11 2 L9 18" transform="translate(-1,0)"/>'),
+             ("HACKATHON TEAMS", YL, '<path d="M5 17h8M9 13v4M5 2h8v4a4 4 0 0 1-8 0V2zM5 3.5H2a2.5 2.5 0 0 0 3 3.5M13 3.5h3a2.5 2.5 0 0 1-3 3.5"/>'),
+             ("COLLABORATIONS", GR, '<circle cx="6" cy="6" r="3"/><circle cx="13" cy="6" r="3"/><path d="M0.5 17 c0-4 3-6 5.5-6 s5.5 2 5.5 6 M9 11.3 c1-.2 2.5-.3 4 -.3 2.5 0 5.5 2 5.5 6"/>')]
+    for i, (lab, col, icon) in enumerate(slots):
+        sy = py0 + 66 + i * 44
+        o.append(f'<rect x="{px0 + 24}" y="{sy}" width="{pw - 48}" height="36" rx="9" fill="{col}" fill-opacity=".06" stroke="{col}" stroke-opacity=".3"/>')
+        o.append(f'<g transform="translate({px0 + 38},{sy + 9})" fill="none" stroke="{col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{icon}</g>')
+        o.append(d.t("HExoB", px0 + 70, sy + 23.5, 15, lab, "#DCE6F5", 0.8))
+        o.append(d.t("HMono", px0 + pw - 40, sy + 23, 11.5, "OPEN", col, 2, "end"))
+        o.append(f'<circle class="pulse" cx="{px0 + pw - 40 - width("HMono", "OPEN", 11.5, 2) - 10:.1f}" cy="{sy + 18.5}" r="3" fill="{col}" style="animation-delay:-{i * .4:.1f}s"/>')
+    o += _frame_close(h)
+    svg = _wrap(o, h, d, "", "Contact: open to game development roles, full-stack contracts, hackathon teams and collaborations. Based in Navi Mumbai, India (IST).")
+    open(os.path.join(ROOT, "assets", "contact.svg"), "w", encoding="utf-8").write(svg)
+
+
 # ---------------------------------------------------------------- social buttons
 BRANDS = {
     "linkedin": ("LINKEDIN", "CONNECT", CY, "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
@@ -874,6 +965,7 @@ if __name__ == "__main__":
     trophies()
     telemetry_tpl()
     snake_tpl()
+    contact()
     for k in BRANDS:
         social(k)
     print("ok")

@@ -119,22 +119,7 @@
 
 <div align="center">
 
-**Open to game development roles, full-stack contracts, hackathon teams and collaborations.**
-
-<br/>
-
+<img src="./assets/contact.svg" width="100%" alt="Contact: open to game development roles, full-stack contracts, hackathon teams and collaborations. Based in Navi Mumbai, India (IST)."/>
 <a href="https://www.linkedin.com/in/manikaraj-anburaj-4550ba354"><img src="./assets/ui/social-linkedin.svg" width="25%" alt="LinkedIn"/></a><a href="mailto:manikraj8433@gmail.com"><img src="./assets/ui/social-email.svg" width="25%" alt="Email"/></a><a href="https://portfolio-web-rouge-iota.vercel.app"><img src="./assets/ui/social-portfolio.svg" width="25%" alt="Portfolio"/></a><a href="https://www.youtube.com/@swertzyt"><img src="./assets/ui/social-youtube.svg" width="25%" alt="YouTube"/></a>
-
-<br/><br/>
-
-<a href="#top"><img src="https://img.shields.io/badge/BACK%20TO%20TOP-0A0A0A?style=flat-square&logo=github&logoColor=00F5FF" alt="top"/></a>
-
-<br/><br/>
-
-```text
-> press [START] to collaborate
-```
-
-<img src="./assets/footer.svg" width="100%" alt="Stay curious. Ship often."/>
 
 </div>
