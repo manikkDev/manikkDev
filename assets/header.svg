@@ -115,7 +115,7 @@
 <text class="HExoB" x="780.0" y="172.0" font-size="24" letter-spacing="1" fill="#E8F1FF">AE WORKBENCH</text>
 <text class="HMono" x="780.0" y="198.0" font-size="12" letter-spacing="1.8" fill="#00F5FF">WEB · JAVASCRIPT</text>
 <text class="HMono" x="780.0" y="217.0" font-size="12" letter-spacing="0" fill="#93A2BC">Personal editing panel for After Effects 2020…</text>
-<rect x="780.0" y="231" width="243.6" height="6" rx="1.5" fill="#00F5FF"/><rect x="1025.6" y="231" width="53.6" height="6" rx="1.5" fill="#FF2BF5"/><rect x="1081.3" y="231" width="7.8" height="6" rx="1.5" fill="#FFD23F"/><rect x="1091.1" y="231" width="20.9" height="6" rx="1.5" fill="#3DFF7A"/>
+<rect x="780.0" y="231" width="244.3" height="6" rx="1.5" fill="#00F5FF"/><rect x="1026.3" y="231" width="53.2" height="6" rx="1.5" fill="#FF2BF5"/><rect x="1081.4" y="231" width="7.7" height="6" rx="1.5" fill="#FFD23F"/><rect x="1091.1" y="231" width="20.9" height="6" rx="1.5" fill="#3DFF7A"/>
 <rect x="780.0" y="246" width="7" height="7" rx="1.5" fill="#00F5FF"/>
 <text class="HMono" x="792.0" y="253.5" font-size="11.5" letter-spacing="1" fill="#8D9BB4">JAVASCRIPT 74%</text>
 <rect x="918.6" y="246" width="7" height="7" rx="1.5" fill="#FF2BF5"/>
@@ -125,8 +125,8 @@
 <rect x="780" y="268" width="332" height="1" fill="#1D2A44"/>
 <text class="HMono" x="780.0" y="288.0" font-size="12" letter-spacing="1.6" fill="#8D9BB4">COMMITS · 7D</text>
 <text class="HMono" x="946.0" y="288.0" font-size="12" letter-spacing="1.6" fill="#8D9BB4">LAST PUSH</text>
-<text class="HOrbB" x="780.0" y="312.0" font-size="20" letter-spacing="1.5" fill="#00F5FF">6</text>
-<text class="HOrbB" x="946.0" y="312.0" font-size="16" letter-spacing="1.2" fill="#E8F1FF">YESTERDAY</text>
+<text class="HOrbB" x="780.0" y="312.0" font-size="20" letter-spacing="1.5" fill="#00F5FF">8</text>
+<text class="HOrbB" x="946.0" y="312.0" font-size="16" letter-spacing="1.2" fill="#E8F1FF">TODAY</text>
 <rect x="780" y="334" width="332" height="1" fill="#1D2A44"/>
 <text class="HMono" x="780.0" y="356.0" font-size="11.5" letter-spacing="1.6" fill="#8D9BB4">ALSO</text>
 <circle cx="839.0" cy="352" r="3" fill="#FF2BF5"/>
@@ -155,7 +155,7 @@
 <rect x="901.6" y="450" width="1" height="36" fill="#1D2A44"/>
 <g transform="translate(921.6,451)" stroke="#3DFF7A" color="#3DFF7A" stroke-width="1.4" opacity=".9"><path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/></g>
 <text class="HMono" x="945.6" y="462" font-size="12" letter-spacing="1.8" fill="#8D9BB4">CONTRIBUTIONS · 1Y</text>
-<text class="HOrbB" x="945.6" y="490" font-size="22" letter-spacing="1.5" fill="#3DFF7A">2,874</text>
+<text class="HOrbB" x="945.6" y="490" font-size="22" letter-spacing="1.5" fill="#3DFF7A">2,889</text>
 <rect class="sweep" x="-200" y="0" width="160" height="424" fill="url(#sweepG)"/>
 </g>
 <rect x="6.5" y="1" width="1187" height="506" rx="17.5" fill="none" stroke="#1C2740"/>
