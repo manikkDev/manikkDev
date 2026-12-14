@@ -2,47 +2,30 @@
  "followers": 40,
  "repos": 42,
  "stars": 2,
- "views": "189",
- "views_date": "2026-12-13",
- "contrib": 2889,
+ "views": "210",
+ "views_date": "2026-12-14",
+ "contrib": 2967,
  "projects": [
+  {
+   "name": "67-nights-in-the-forest",
+   "desc": "",
+   "title": "67 Nights in the Forest",
+   "lang": "Luau",
+   "pushed": "2026-12-13T17:52:54Z",
+   "langs": [
+    [
+     "Luau",
+     1.0
+    ]
+   ],
+   "commits7": 100
+  },
   {
    "name": "ae-workbench",
    "desc": "Personal editing panel for After Effects 2020: one-click actions, cross-project shelf, beat markers, matte, system monitor, local MCP",
    "title": "AE WORKBENCH",
    "lang": "JavaScript",
-   "pushed": "2026-12-13T07:00:19Z",
-   "langs": [
-    [
-     "JavaScript",
-     0.7417727897623775
-    ],
-    [
-     "Python",
-     0.1661775250729318
-    ],
-    [
-     "CSS",
-     0.02924742019618887
-    ],
-    [
-     "PowerShell",
-     0.028165620145358183
-    ],
-    [
-     "HTML",
-     0.020545411798139186
-    ],
-    [
-     "C#",
-     0.013899336198113697
-    ],
-    [
-     "Batchfile",
-     0.00019189682689075137
-    ]
-   ],
-   "commits7": 8
+   "pushed": "2026-12-13T07:00:19Z"
   },
   {
    "name": "Throw-Food-for-Anime",
@@ -50,13 +33,6 @@
    "title": "THROW FOOD FOR ANIME",
    "lang": "Luau",
    "pushed": "2026-12-09T18:04:20Z"
-  },
-  {
-   "name": "67-nights-in-the-forest",
-   "desc": "",
-   "title": "67 Nights in the Forest",
-   "lang": "Luau",
-   "pushed": "2026-12-08T17:31:17Z"
   }
  ],
  "latest": {
@@ -64,7 +40,7 @@
   "title": "67 Nights in the Forest",
   "desc": "",
   "lang": "Luau",
-  "pushed": "2026-12-08T17:31:17Z",
+  "pushed": "2026-12-13T17:52:54Z",
   "stars": 0,
   "langs": [
    "Luau"
