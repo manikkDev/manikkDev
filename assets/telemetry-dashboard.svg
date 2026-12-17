@@ -55,7 +55,7 @@
 <g transform="translate(42,30)" fill="none" stroke="#00F5FF" stroke-width="1.4"><path d="M0 11 L4 5 L7 8 L12 1"/></g>
 <text class="HMono" x="64.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2">TELEMETRY</text>
 <text class="HMono" x="170.5" y="41.0" font-size="12.5" letter-spacing="3" fill="#4C5A73">/  LIVE METRICS</text>
-<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 16 DEC 2026</text>
+<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 17 DEC 2026</text>
 <rect x="42" y="60" width="1116" height="1" fill="url(#hair)"/>
 <rect x="24.0" y="80" width="276.0" height="116" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="42.0" y="80" width="240.0" height="1.5" fill="#00F5FF" opacity=".7"/>
 <g transform="translate(44.0,100)" stroke="#00F5FF" color="#00F5FF" stroke-width="1.5"><path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/></g>
