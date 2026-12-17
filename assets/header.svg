@@ -111,7 +111,7 @@
 <rect x="780" y="138" width="332" height="1" fill="#1D2A44"/>
 <rect x="1002.8" y="105" width="109.2" height="21" rx="10.5" fill="#FFB547" fill-opacity=".1" stroke="#FFB547" stroke-opacity=".35"/>
 <circle class="" cx="1014.8" cy="115.5" r="3" fill="#FFB547"/>
-<text class="HMono" x="1023.8" y="120.0" font-size="12" letter-spacing="1.6" fill="#FFB547">IDLE · 3D</text>
+<text class="HMono" x="1023.8" y="120.0" font-size="12" letter-spacing="1.6" fill="#FFB547">IDLE · 4D</text>
 <text class="HExoB" x="780.0" y="172.0" font-size="24" letter-spacing="1" fill="#E8F1FF">67 NIGHTS IN THE FOREST</text>
 <text class="HMono" x="780.0" y="198.0" font-size="12" letter-spacing="1.8" fill="#00F5FF">ROBLOX STUDIO · LUAU</text>
 <rect x="780.0" y="213" width="332.0" height="6" rx="1.5" fill="#00F5FF"/>
