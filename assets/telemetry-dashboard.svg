@@ -55,7 +55,7 @@
 <g transform="translate(42,30)" fill="none" stroke="#00F5FF" stroke-width="1.4"><path d="M0 11 L4 5 L7 8 L12 1"/></g>
 <text class="HMono" x="64.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2">TELEMETRY</text>
 <text class="HMono" x="170.5" y="41.0" font-size="12.5" letter-spacing="3" fill="#4C5A73">/  LIVE METRICS</text>
-<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 19 DEC 2026</text>
+<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 20 DEC 2026</text>
 <rect x="42" y="60" width="1116" height="1" fill="url(#hair)"/>
 <rect x="24.0" y="80" width="276.0" height="116" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="42.0" y="80" width="240.0" height="1.5" fill="#00F5FF" opacity=".7"/>
 <g transform="translate(44.0,100)" stroke="#00F5FF" color="#00F5FF" stroke-width="1.5"><path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/></g>
@@ -109,36 +109,37 @@
 <rect class="grow" x="90.4" y="406.0" width="15.8" height="2.0" rx="3" fill="url(#bar)" style="animation-delay:0.000s"/>
 <text class="HMono" x="90.4" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">JUN</text>
 <rect class="grow" x="115.0" y="406.0" width="15.8" height="2.0" rx="3" fill="url(#bar)" style="animation-delay:0.025s"/>
+<text class="HMono" x="115.0" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">JUL</text>
 <rect class="grow" x="139.7" y="406.0" width="15.8" height="2.0" rx="3" fill="url(#bar)" style="animation-delay:0.050s"/>
-<text class="HMono" x="139.7" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">JUL</text>
-<rect class="grow" x="164.3" y="406.0" width="15.8" height="2.0" rx="3" fill="url(#bar)" style="animation-delay:0.075s"/>
-<rect class="grow" x="188.9" y="395.7" width="15.8" height="12.3" rx="3" fill="url(#bar)" style="animation-delay:0.100s"/>
-<rect class="grow" x="213.5" y="390.5" width="15.8" height="17.5" rx="3" fill="url(#bar)" style="animation-delay:0.125s"/>
-<rect class="grow" x="238.1" y="399.6" width="15.8" height="8.4" rx="3" fill="url(#bar)" style="animation-delay:0.150s"/>
-<text class="HMono" x="238.1" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">AUG</text>
-<rect class="grow" x="262.7" y="370.2" width="15.8" height="37.8" rx="3" fill="url(#bar)" style="animation-delay:0.175s"/>
-<rect class="grow" x="287.4" y="386.5" width="15.8" height="21.5" rx="3" fill="url(#bar)" style="animation-delay:0.200s"/>
-<rect class="grow" x="312.0" y="362.7" width="15.8" height="45.3" rx="3" fill="url(#bar)" style="animation-delay:0.225s"/>
-<rect class="grow" x="336.6" y="388.5" width="15.8" height="19.5" rx="3" fill="url(#bar)" style="animation-delay:0.250s"/>
-<rect class="grow" x="361.2" y="404.4" width="15.8" height="3.6" rx="3" fill="url(#bar)" style="animation-delay:0.275s"/>
-<text class="HMono" x="361.2" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">SEP</text>
-<rect class="grow" x="385.8" y="399.3" width="15.8" height="8.7" rx="3" fill="url(#bar)" style="animation-delay:0.300s"/>
-<rect class="grow" x="410.4" y="400.0" width="15.8" height="8.0" rx="3" fill="url(#bar)" style="animation-delay:0.325s"/>
-<rect class="grow" x="435.0" y="387.7" width="15.8" height="20.3" rx="3" fill="url(#bar)" style="animation-delay:0.350s"/>
-<rect class="grow" x="459.7" y="356.7" width="15.8" height="51.3" rx="3" fill="url(#bar)" style="animation-delay:0.375s"/>
-<text class="HMono" x="459.7" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">OCT</text>
-<rect class="grow" x="484.3" y="323.7" width="15.8" height="84.3" rx="3" fill="url(#bar)" style="animation-delay:0.400s"/>
-<rect class="grow" x="508.9" y="374.6" width="15.8" height="33.4" rx="3" fill="url(#bar)" style="animation-delay:0.425s"/>
-<rect class="grow" x="533.5" y="340.0" width="15.8" height="68.0" rx="3" fill="url(#bar)" style="animation-delay:0.450s"/>
-<rect class="grow" x="558.1" y="290.3" width="15.8" height="117.7" rx="3" fill="url(#bar)" style="animation-delay:0.475s"/>
-<text class="HMono" x="558.1" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">NOV</text>
-<rect class="grow" x="582.7" y="311.8" width="15.8" height="96.2" rx="3" fill="url(#bar)" style="animation-delay:0.500s"/>
-<rect class="grow" x="607.4" y="332.8" width="15.8" height="75.2" rx="3" fill="url(#bar)" style="animation-delay:0.525s"/>
-<rect class="grow" x="632.0" y="328.1" width="15.8" height="79.9" rx="3" fill="url(#bar)" style="animation-delay:0.550s"/>
-<rect class="grow" x="656.6" y="296.6" width="15.8" height="111.4" rx="3" fill="url(#bar)" style="animation-delay:0.575s"/>
-<rect class="grow" x="681.2" y="270.0" width="15.8" height="138.0" rx="3" fill="url(#barHi)" style="animation-delay:0.600s"/>
-<text class="HMono" x="689.1" y="262.0" font-size="11.5" letter-spacing="0.5" fill="#00F5FF" text-anchor="middle">347</text>
-<rect class="grow" x="705.8" y="367.8" width="15.8" height="40.2" rx="3" fill="url(#barNow)" style="animation-delay:0.625s"/>
+<rect class="grow" x="164.3" y="395.7" width="15.8" height="12.3" rx="3" fill="url(#bar)" style="animation-delay:0.075s"/>
+<rect class="grow" x="188.9" y="390.5" width="15.8" height="17.5" rx="3" fill="url(#bar)" style="animation-delay:0.100s"/>
+<rect class="grow" x="213.5" y="399.6" width="15.8" height="8.4" rx="3" fill="url(#bar)" style="animation-delay:0.125s"/>
+<text class="HMono" x="213.5" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">AUG</text>
+<rect class="grow" x="238.1" y="370.2" width="15.8" height="37.8" rx="3" fill="url(#bar)" style="animation-delay:0.150s"/>
+<rect class="grow" x="262.7" y="386.5" width="15.8" height="21.5" rx="3" fill="url(#bar)" style="animation-delay:0.175s"/>
+<rect class="grow" x="287.4" y="362.7" width="15.8" height="45.3" rx="3" fill="url(#bar)" style="animation-delay:0.200s"/>
+<rect class="grow" x="312.0" y="388.5" width="15.8" height="19.5" rx="3" fill="url(#bar)" style="animation-delay:0.225s"/>
+<rect class="grow" x="336.6" y="404.4" width="15.8" height="3.6" rx="3" fill="url(#bar)" style="animation-delay:0.250s"/>
+<text class="HMono" x="336.6" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">SEP</text>
+<rect class="grow" x="361.2" y="399.3" width="15.8" height="8.7" rx="3" fill="url(#bar)" style="animation-delay:0.275s"/>
+<rect class="grow" x="385.8" y="400.0" width="15.8" height="8.0" rx="3" fill="url(#bar)" style="animation-delay:0.300s"/>
+<rect class="grow" x="410.4" y="387.7" width="15.8" height="20.3" rx="3" fill="url(#bar)" style="animation-delay:0.325s"/>
+<rect class="grow" x="435.0" y="356.7" width="15.8" height="51.3" rx="3" fill="url(#bar)" style="animation-delay:0.350s"/>
+<text class="HMono" x="435.0" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">OCT</text>
+<rect class="grow" x="459.7" y="323.7" width="15.8" height="84.3" rx="3" fill="url(#bar)" style="animation-delay:0.375s"/>
+<rect class="grow" x="484.3" y="374.6" width="15.8" height="33.4" rx="3" fill="url(#bar)" style="animation-delay:0.400s"/>
+<rect class="grow" x="508.9" y="340.0" width="15.8" height="68.0" rx="3" fill="url(#bar)" style="animation-delay:0.425s"/>
+<rect class="grow" x="533.5" y="290.3" width="15.8" height="117.7" rx="3" fill="url(#bar)" style="animation-delay:0.450s"/>
+<text class="HMono" x="533.5" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">NOV</text>
+<rect class="grow" x="558.1" y="311.8" width="15.8" height="96.2" rx="3" fill="url(#bar)" style="animation-delay:0.475s"/>
+<rect class="grow" x="582.7" y="332.8" width="15.8" height="75.2" rx="3" fill="url(#bar)" style="animation-delay:0.500s"/>
+<rect class="grow" x="607.4" y="328.1" width="15.8" height="79.9" rx="3" fill="url(#bar)" style="animation-delay:0.525s"/>
+<rect class="grow" x="632.0" y="296.6" width="15.8" height="111.4" rx="3" fill="url(#bar)" style="animation-delay:0.550s"/>
+<rect class="grow" x="656.6" y="270.0" width="15.8" height="138.0" rx="3" fill="url(#barHi)" style="animation-delay:0.575s"/>
+<text class="HMono" x="664.5" y="262.0" font-size="11.5" letter-spacing="0.5" fill="#00F5FF" text-anchor="middle">347</text>
+<text class="HMono" x="656.6" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">DEC</text>
+<rect class="grow" x="681.2" y="367.8" width="15.8" height="40.2" rx="3" fill="url(#bar)" style="animation-delay:0.600s"/>
+<rect class="grow" x="705.8" y="406.0" width="15.8" height="2.0" rx="3" fill="url(#barNow)" style="animation-delay:0.625s"/>
 <text class="HMono" x="713.7" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#FF2BF5" text-anchor="middle">NOW</text>
 <rect x="764" y="212" width="412" height="236" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="782" y="212" width="376" height="1.5" fill="#FF2BF5" opacity=".7"/>
 <text class="HMono" x="786.0" y="244.0" font-size="13" letter-spacing="3" fill="#E8F1FF">LANGUAGES</text>
