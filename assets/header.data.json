@@ -1,24 +1,24 @@
 {
- "followers": 40,
+ "followers": 39,
  "repos": 42,
  "stars": 3,
- "views": "236",
- "views_date": "2026-12-22",
- "contrib": 2979,
+ "views": "239",
+ "views_date": "2026-12-23",
+ "contrib": 3070,
  "projects": [
   {
    "name": "67-nights-in-the-forest",
    "desc": "",
    "title": "67 Nights in the Forest",
    "lang": "Luau",
-   "pushed": "2026-12-13T17:52:54Z",
+   "pushed": "2026-12-22T17:58:49Z",
    "langs": [
     [
      "Luau",
      1.0
     ]
    ],
-   "commits7": 0
+   "commits7": 91
   },
   {
    "name": "ae-workbench",
@@ -40,7 +40,7 @@
   "title": "67 Nights in the Forest",
   "desc": "",
   "lang": "Luau",
-  "pushed": "2026-12-13T17:52:54Z",
+  "pushed": "2026-12-22T17:58:49Z",
   "stars": 0,
   "langs": [
    "Luau"
