@@ -56,7 +56,7 @@
 <div align="center">
 
 <a href="https://github.com/manikkDev/Throw-Food-for-Anime"><img src="./assets/quests/throw-food-for-anime.svg" width="50%" alt="Throw Food for Anime — Roblox game"/></a><a href="https://github.com/manikkDev/ae-workbench"><img src="./assets/quests/ae-workbench.svg" width="50%" alt="AE Workbench — After Effects panel"/></a>
-<a href="https://github.com/manikkDev/Satya-IPL"><img src="./assets/quests/satya.svg" width="50%" alt="Satya — hackathon fintech app"/></a><a href="https://github.com/manikkDev/67-nights-in-the-forest"><img src="./assets/quests/latest.svg" width="50%" alt="Latest push (updates automatically)"/></a>
+<a href="https://github.com/manikkDev/Satya-IPL"><img src="./assets/quests/satya.svg" width="50%" alt="Satya — hackathon fintech app"/></a><a href="https://github.com/manikkDev/space-ragdoll"><img src="./assets/quests/latest.svg" width="50%" alt="Latest push (updates automatically)"/></a>
 
 </div>
 
