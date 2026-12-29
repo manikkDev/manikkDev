@@ -2,31 +2,31 @@
  "followers": 38,
  "repos": 43,
  "stars": 3,
- "views": "255",
- "views_date": "2026-12-29",
- "contrib": 3189,
+ "views": "258",
+ "views_date": "2026-12-30",
+ "contrib": 3199,
  "projects": [
   {
    "name": "space-ragdoll",
    "desc": "Roblox arena PvP with physically simulated mechs (working name IRON SHIFT). Phase 0: workspace.",
    "title": "SPACE RAGDOLL",
    "lang": "Luau",
-   "pushed": "2026-12-29T16:45:52Z",
+   "pushed": "2026-12-29T18:14:34Z",
    "langs": [
     [
      "Luau",
-     0.9777959290971909
+     0.9789365871036694
     ],
     [
      "PowerShell",
-     0.012092534174553101
+     0.011471321695760598
     ],
     [
      "Shell",
-     0.010111536728255972
+     0.009592091200570004
     ]
    ],
-   "commits7": 28
+   "commits7": 32
   },
   {
    "name": "67-nights-in-the-forest",
@@ -48,7 +48,7 @@
   "title": "SPACE RAGDOLL",
   "desc": "Roblox arena PvP with physically simulated mechs (working name IRON SHIFT). Phase 0: workspace.",
   "lang": "Luau",
-  "pushed": "2026-12-29T16:45:52Z",
+  "pushed": "2026-12-29T18:14:34Z",
   "stars": 0,
   "langs": [
    "Luau",
