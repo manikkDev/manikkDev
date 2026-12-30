@@ -85,8 +85,8 @@
 <rect x="354.9" y="478" width="63.5" height="27" rx="6" fill="#00F5FF" fill-opacity=".08" stroke="#00F5FF" stroke-opacity=".38"/>
 <text class="HMono" x="364.9" y="496.0" font-size="12.5" letter-spacing="1.2" fill="#D3DEEF">SHELL</text>
 <rect x="36" y="516" width="528" height="1" fill="#1D2A44"/>
-<circle class="qpulse" cx="40" cy="547" r="4" fill="#FFB547"/>
-<text class="HMono" x="52.0" y="551.5" font-size="12.5" letter-spacing="1.6" fill="#FFB547">PUSHED 2 DAYS AGO</text>
+<circle class="qpulse" cx="40" cy="547" r="4" fill="#3DFF7A"/>
+<text class="HMono" x="52.0" y="551.5" font-size="12.5" letter-spacing="1.6" fill="#3DFF7A">PUSHED TODAY</text>
 <text class="HMono" x="542.0" y="551.5" font-size="12.5" letter-spacing="1.8" fill="#00F5FF" text-anchor="end">VIEW REPO</text>
 <g class="qarr" transform="translate(550,541)" fill="none" stroke="#00F5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10 L11 0 M4 0 H11 V7"/></g>
 <rect x="6.5" y="1" width="587" height="588" rx="15.5" fill="none" stroke="#1C2740"/>

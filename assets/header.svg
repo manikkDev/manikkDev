@@ -109,9 +109,9 @@
 <g transform="translate(780,109)" fill="none" stroke="#00F5FF" stroke-width="1.4" stroke-linejoin="round"><path d="M1 5 L7 1 L13 5 L13 9 L7 13 L1 9Z"/><path d="M1 5 L7 9 L13 5 M7 9 V13"/></g>
 <text class="HMono" x="802" y="120.5" font-size="12.5" letter-spacing="2.6" fill="#8D9BB4">NOW BUILDING</text>
 <rect x="780" y="138" width="332" height="1" fill="#1D2A44"/>
-<rect x="1002.8" y="105" width="109.2" height="21" rx="10.5" fill="#FFB547" fill-opacity=".1" stroke="#FFB547" stroke-opacity=".35"/>
-<circle class="" cx="1014.8" cy="115.5" r="3" fill="#FFB547"/>
-<text class="HMono" x="1023.8" y="120.0" font-size="12" letter-spacing="1.6" fill="#FFB547">IDLE · 1D</text>
+<rect x="1029.2" y="105" width="82.8" height="21" rx="10.5" fill="#3DFF7A" fill-opacity=".1" stroke="#3DFF7A" stroke-opacity=".35"/>
+<circle class="pulse" cx="1041.2" cy="115.5" r="3" fill="#3DFF7A"/>
+<text class="HMono" x="1050.2" y="120.0" font-size="12" letter-spacing="1.6" fill="#3DFF7A">ACTIVE</text>
 <text class="HExoB" x="780.0" y="172.0" font-size="24" letter-spacing="1" fill="#E8F1FF">SPACE RAGDOLL</text>
 <text class="HMono" x="780.0" y="198.0" font-size="12" letter-spacing="1.8" fill="#00F5FF">ROBLOX STUDIO · LUAU</text>
 <text class="HMono" x="780.0" y="217.0" font-size="12" letter-spacing="0" fill="#93A2BC">Roblox arena PvP with physically simulated me…</text>
@@ -125,8 +125,8 @@
 <rect x="780" y="268" width="332" height="1" fill="#1D2A44"/>
 <text class="HMono" x="780.0" y="288.0" font-size="12" letter-spacing="1.6" fill="#8D9BB4">COMMITS · 7D</text>
 <text class="HMono" x="946.0" y="288.0" font-size="12" letter-spacing="1.6" fill="#8D9BB4">LAST PUSH</text>
-<text class="HOrbB" x="780.0" y="312.0" font-size="20" letter-spacing="1.5" fill="#00F5FF">32</text>
-<text class="HOrbB" x="946.0" y="312.0" font-size="16" letter-spacing="1.2" fill="#E8F1FF">2 DAYS AGO</text>
+<text class="HOrbB" x="780.0" y="312.0" font-size="20" letter-spacing="1.5" fill="#00F5FF">34</text>
+<text class="HOrbB" x="946.0" y="312.0" font-size="16" letter-spacing="1.2" fill="#E8F1FF">TODAY</text>
 <rect x="780" y="334" width="332" height="1" fill="#1D2A44"/>
 <text class="HMono" x="780.0" y="356.0" font-size="11.5" letter-spacing="1.6" fill="#8D9BB4">ALSO</text>
 <circle cx="839.0" cy="352" r="3" fill="#FF2BF5"/>
