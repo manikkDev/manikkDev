@@ -4,29 +4,48 @@
  "stars": 3,
  "views": "262",
  "views_date": "2026-12-31",
- "contrib": 3199,
+ "contrib": 3217,
  "projects": [
+  {
+   "name": "Satya-IPL",
+   "desc": "",
+   "title": "SATYA IPL",
+   "lang": "JavaScript",
+   "pushed": "2026-12-31T14:10:13Z",
+   "langs": [
+    [
+     "JavaScript",
+     0.4577269597586288
+    ],
+    [
+     "TypeScript",
+     0.38466288784315567
+    ],
+    [
+     "Python",
+     0.15358052881192383
+    ],
+    [
+     "CSS",
+     0.0033293657640935262
+    ],
+    [
+     "Dockerfile",
+     0.00048561539763085023
+    ],
+    [
+     "Makefile",
+     0.00021464242456732276
+    ]
+   ],
+   "commits7": 18
+  },
   {
    "name": "space-ragdoll",
    "desc": "Roblox arena PvP with physically simulated mechs (working name IRON SHIFT). Phase 0: workspace.",
    "title": "SPACE RAGDOLL",
    "lang": "Luau",
-   "pushed": "2026-12-30T19:26:39Z",
-   "langs": [
-    [
-     "Luau",
-     0.9789365871036694
-    ],
-    [
-     "PowerShell",
-     0.011471321695760598
-    ],
-    [
-     "Shell",
-     0.009592091200570004
-    ]
-   ],
-   "commits7": 34
+   "pushed": "2026-12-30T19:26:39Z"
   },
   {
    "name": "67-nights-in-the-forest",
@@ -34,13 +53,6 @@
    "title": "67 Nights in the Forest",
    "lang": "Luau",
    "pushed": "2026-12-23T18:32:51Z"
-  },
-  {
-   "name": "ae-workbench",
-   "desc": "Personal editing panel for After Effects 2020: one-click actions, cross-project shelf, beat markers, matte, system monitor, local MCP",
-   "title": "AE WORKBENCH",
-   "lang": "JavaScript",
-   "pushed": "2026-12-13T07:00:19Z"
   }
  ],
  "latest": {
