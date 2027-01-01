@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Telemetry: 3,199 contributions in the last year, 3,000 commits, current streak 0 days, longest 16 days. Top languages: JavaScript 26%, Luau 26%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%">
-<title>Telemetry: 3,199 contributions in the last year, 3,000 commits, current streak 0 days, longest 16 days. Top languages: JavaScript 26%, Luau 26%, Python 25%, TypeScript 15%, HTML 4%, CSS 4%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Telemetry: 3,217 contributions in the last year, 3,018 commits, current streak 0 days, longest 16 days. Top languages: JavaScript 27%, Luau 25%, Python 24%, TypeScript 16%, HTML 4%, CSS 3%">
+<title>Telemetry: 3,217 contributions in the last year, 3,018 commits, current streak 0 days, longest 16 days. Top languages: JavaScript 27%, Luau 25%, Python 24%, TypeScript 16%, HTML 4%, CSS 3%</title>
 <defs>
 <linearGradient id="fireText" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FFB627"/><stop offset="1" stop-color="#FF4D1C"/></linearGradient>
 <linearGradient id="flOuter" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF2A00"/><stop offset=".6" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".2"/></linearGradient>
@@ -55,17 +55,17 @@
 <g transform="translate(42,30)" fill="none" stroke="#00F5FF" stroke-width="1.4"><path d="M0 11 L4 5 L7 8 L12 1"/></g>
 <text class="HMono" x="64.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2">TELEMETRY</text>
 <text class="HMono" x="170.5" y="41.0" font-size="12.5" letter-spacing="3" fill="#4C5A73">/  LIVE METRICS</text>
-<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 31 DEC 2026</text>
+<text class="HMono" x="1158.0" y="41.0" font-size="12.5" letter-spacing="3" fill="#9AA9C2" text-anchor="end">SYNCED 01 JAN 2027</text>
 <rect x="42" y="60" width="1116" height="1" fill="url(#hair)"/>
 <rect x="24.0" y="80" width="276.0" height="116" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="42.0" y="80" width="240.0" height="1.5" fill="#00F5FF" opacity=".7"/>
 <g transform="translate(44.0,100)" stroke="#00F5FF" color="#00F5FF" stroke-width="1.5"><path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8Z" fill="none" stroke-linejoin="round"/></g>
 <text class="HMono" x="68.0" y="112.5" font-size="12.5" letter-spacing="2" fill="#9AA9C2">CONTRIBUTIONS · 1Y</text>
-<text class="HOrbB" x="44.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#00F5FF">3,199</text>
-<text class="HMono" x="44.0" y="180.0" font-size="12" letter-spacing="1.2" fill="#7D8CA6">146 ACTIVE DAYS</text>
+<text class="HOrbB" x="44.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#00F5FF">3,217</text>
+<text class="HMono" x="44.0" y="180.0" font-size="12" letter-spacing="1.2" fill="#7D8CA6">147 ACTIVE DAYS</text>
 <rect x="316.0" y="80" width="276.0" height="116" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="334.0" y="80" width="240.0" height="1.5" fill="#FF2BF5" opacity=".7"/>
 <g transform="translate(336.0,100)" stroke="#FF2BF5" color="#FF2BF5" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="none"/><path d="M1 8 H5 M11 8 H15"/></g>
 <text class="HMono" x="360.0" y="112.5" font-size="12.5" letter-spacing="2" fill="#9AA9C2">TOTAL COMMITS</text>
-<text class="HOrbB" x="336.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#FF2BF5">3,000</text>
+<text class="HOrbB" x="336.0" y="158.0" font-size="34" letter-spacing="1.5" fill="#FF2BF5">3,018</text>
 <text class="HMono" x="336.0" y="180.0" font-size="12" letter-spacing="1.2" fill="#7D8CA6">45 PULL REQUESTS</text>
 <rect x="608.0" y="80" width="276.0" height="116" rx="12" fill="#140A0A" fill-opacity=".92" stroke="#FF6A2A" stroke-opacity=".55"/>
 <rect class="fireGlow" x="609.0" y="81" width="274.0" height="114" rx="11" fill="url(#fireBed)"/>
@@ -138,47 +138,47 @@
 <text class="HMono" x="632.0" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#9AA9C2">DEC</text>
 <rect class="grow" x="656.6" y="367.9" width="15.8" height="40.1" rx="3" fill="url(#bar)" style="animation-delay:0.575s"/>
 <rect class="grow" x="681.2" y="338.6" width="15.8" height="69.4" rx="3" fill="url(#bar)" style="animation-delay:0.600s"/>
-<rect class="grow" x="705.8" y="389.0" width="15.8" height="19.0" rx="3" fill="url(#barNow)" style="animation-delay:0.625s"/>
+<rect class="grow" x="705.8" y="381.8" width="15.8" height="26.2" rx="3" fill="url(#barNow)" style="animation-delay:0.625s"/>
 <text class="HMono" x="713.7" y="430.0" font-size="11.5" letter-spacing="1.4" fill="#FF2BF5" text-anchor="middle">NOW</text>
 <rect x="764" y="212" width="412" height="236" rx="12" fill="#0A1020" fill-opacity=".86" stroke="#1D2A44"/><rect x="782" y="212" width="376" height="1.5" fill="#FF2BF5" opacity=".7"/>
 <text class="HMono" x="786.0" y="244.0" font-size="13" letter-spacing="3" fill="#E8F1FF">LANGUAGES</text>
 <text class="HMono" x="1154.0" y="244.0" font-size="12" letter-spacing="2" fill="#4C5A73" text-anchor="end">BY CODE SIZE</text>
-<rect class="fillx" x="786.0" y="262" width="94.7" height="10" rx="2" fill="#00F5FF" style="animation-delay:0.00s"/>
-<rect class="fillx" x="882.7" y="262" width="92.5" height="10" rx="2" fill="#FF2BF5" style="animation-delay:0.08s"/>
-<rect class="fillx" x="977.3" y="262" width="90.5" height="10" rx="2" fill="#FFD23F" style="animation-delay:0.16s"/>
-<rect class="fillx" x="1069.8" y="262" width="53.8" height="10" rx="2" fill="#3DFF7A" style="animation-delay:0.24s"/>
-<rect class="fillx" x="1125.6" y="262" width="13.2" height="10" rx="2" fill="#9D7BFF" style="animation-delay:0.32s"/>
-<rect class="fillx" x="1140.8" y="262" width="11.2" height="10" rx="2" fill="#FF9F43" style="animation-delay:0.40s"/>
+<rect class="fillx" x="786.0" y="262" width="97.9" height="10" rx="2" fill="#00F5FF" style="animation-delay:0.00s"/>
+<rect class="fillx" x="885.9" y="262" width="90.2" height="10" rx="2" fill="#FF2BF5" style="animation-delay:0.08s"/>
+<rect class="fillx" x="978.1" y="262" width="88.2" height="10" rx="2" fill="#FFD23F" style="animation-delay:0.16s"/>
+<rect class="fillx" x="1068.3" y="262" width="56.0" height="10" rx="2" fill="#3DFF7A" style="animation-delay:0.24s"/>
+<rect class="fillx" x="1126.3" y="262" width="12.8" height="10" rx="2" fill="#9D7BFF" style="animation-delay:0.32s"/>
+<rect class="fillx" x="1141.1" y="262" width="10.9" height="10" rx="2" fill="#FF9F43" style="animation-delay:0.40s"/>
 <rect x="786" y="294.0" width="10" height="10" rx="2" fill="#00F5FF"/>
 <text class="HExo" x="806.0" y="304.0" font-size="15" letter-spacing="0.3" fill="#DCE6F5">JavaScript</text>
-<text class="HMono" x="1154.0" y="304.0" font-size="13" letter-spacing="1" fill="#00F5FF" text-anchor="end">26.2%</text>
+<text class="HMono" x="1154.0" y="304.0" font-size="13" letter-spacing="1" fill="#00F5FF" text-anchor="end">27.1%</text>
 <rect x="924" y="297.0" width="172.0" height="5" rx="2.5" fill="#16203A"/>
 <rect class="fillx" x="924" y="297.0" width="172.0" height="5" rx="2.5" fill="#00F5FF" style="animation-delay:0.20s"/>
 <rect x="786" y="317.5" width="10" height="10" rx="2" fill="#FF2BF5"/>
 <text class="HExo" x="806.0" y="327.5" font-size="15" letter-spacing="0.3" fill="#DCE6F5">Luau</text>
-<text class="HMono" x="1154.0" y="327.5" font-size="13" letter-spacing="1" fill="#FF2BF5" text-anchor="end">25.6%</text>
+<text class="HMono" x="1154.0" y="327.5" font-size="13" letter-spacing="1" fill="#FF2BF5" text-anchor="end">25.0%</text>
 <rect x="924" y="320.5" width="172.0" height="5" rx="2.5" fill="#16203A"/>
-<rect class="fillx" x="924" y="320.5" width="168.1" height="5" rx="2.5" fill="#FF2BF5" style="animation-delay:0.28s"/>
+<rect class="fillx" x="924" y="320.5" width="158.7" height="5" rx="2.5" fill="#FF2BF5" style="animation-delay:0.28s"/>
 <rect x="786" y="341.0" width="10" height="10" rx="2" fill="#FFD23F"/>
 <text class="HExo" x="806.0" y="351.0" font-size="15" letter-spacing="0.3" fill="#DCE6F5">Python</text>
-<text class="HMono" x="1154.0" y="351.0" font-size="13" letter-spacing="1" fill="#FFD23F" text-anchor="end">25.1%</text>
+<text class="HMono" x="1154.0" y="351.0" font-size="13" letter-spacing="1" fill="#FFD23F" text-anchor="end">24.4%</text>
 <rect x="924" y="344.0" width="172.0" height="5" rx="2.5" fill="#16203A"/>
-<rect class="fillx" x="924" y="344.0" width="164.5" height="5" rx="2.5" fill="#FFD23F" style="animation-delay:0.36s"/>
+<rect class="fillx" x="924" y="344.0" width="155.4" height="5" rx="2.5" fill="#FFD23F" style="animation-delay:0.36s"/>
 <rect x="786" y="364.5" width="10" height="10" rx="2" fill="#3DFF7A"/>
 <text class="HExo" x="806.0" y="374.5" font-size="15" letter-spacing="0.3" fill="#DCE6F5">TypeScript</text>
-<text class="HMono" x="1154.0" y="374.5" font-size="13" letter-spacing="1" fill="#3DFF7A" text-anchor="end">15.1%</text>
+<text class="HMono" x="1154.0" y="374.5" font-size="13" letter-spacing="1" fill="#3DFF7A" text-anchor="end">15.7%</text>
 <rect x="924" y="367.5" width="172.0" height="5" rx="2.5" fill="#16203A"/>
-<rect class="fillx" x="924" y="367.5" width="99.3" height="5" rx="2.5" fill="#3DFF7A" style="animation-delay:0.44s"/>
+<rect class="fillx" x="924" y="367.5" width="99.9" height="5" rx="2.5" fill="#3DFF7A" style="animation-delay:0.44s"/>
 <rect x="786" y="388.0" width="10" height="10" rx="2" fill="#9D7BFF"/>
 <text class="HExo" x="806.0" y="398.0" font-size="15" letter-spacing="0.3" fill="#DCE6F5">HTML</text>
-<text class="HMono" x="1154.0" y="398.0" font-size="13" letter-spacing="1" fill="#9D7BFF" text-anchor="end">4.1%</text>
+<text class="HMono" x="1154.0" y="398.0" font-size="13" letter-spacing="1" fill="#9D7BFF" text-anchor="end">4.0%</text>
 <rect x="924" y="391.0" width="180.8" height="5" rx="2.5" fill="#16203A"/>
-<rect class="fillx" x="924" y="391.0" width="28.4" height="5" rx="2.5" fill="#9D7BFF" style="animation-delay:0.52s"/>
+<rect class="fillx" x="924" y="391.0" width="26.8" height="5" rx="2.5" fill="#9D7BFF" style="animation-delay:0.52s"/>
 <rect x="786" y="411.5" width="10" height="10" rx="2" fill="#FF9F43"/>
 <text class="HExo" x="806.0" y="421.5" font-size="15" letter-spacing="0.3" fill="#DCE6F5">CSS</text>
-<text class="HMono" x="1154.0" y="421.5" font-size="13" letter-spacing="1" fill="#FF9F43" text-anchor="end">3.6%</text>
+<text class="HMono" x="1154.0" y="421.5" font-size="13" letter-spacing="1" fill="#FF9F43" text-anchor="end">3.5%</text>
 <rect x="924" y="414.5" width="180.8" height="5" rx="2.5" fill="#16203A"/>
-<rect class="fillx" x="924" y="414.5" width="24.7" height="5" rx="2.5" fill="#FF9F43" style="animation-delay:0.60s"/>
+<rect class="fillx" x="924" y="414.5" width="23.3" height="5" rx="2.5" fill="#FF9F43" style="animation-delay:0.60s"/>
 <rect class="sweep" x="-200" y="0" width="160" height="470" fill="url(#sweepG)"/>
 </g>
 <rect x="6.5" y="1" width="1187" height="468" rx="17.5" fill="none" stroke="#1C2740"/>
