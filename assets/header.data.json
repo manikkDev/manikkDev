@@ -4,48 +4,40 @@
  "stars": 3,
  "views": "266",
  "views_date": "2027-01-02",
- "contrib": 3217,
+ "contrib": 3257,
  "projects": [
-  {
-   "name": "Satya-IPL",
-   "desc": "",
-   "title": "SATYA IPL",
-   "lang": "JavaScript",
-   "pushed": "2026-12-31T14:10:13Z",
-   "langs": [
-    [
-     "JavaScript",
-     0.4577269597586288
-    ],
-    [
-     "TypeScript",
-     0.38466288784315567
-    ],
-    [
-     "Python",
-     0.15358052881192383
-    ],
-    [
-     "CSS",
-     0.0033293657640935262
-    ],
-    [
-     "Dockerfile",
-     0.00048561539763085023
-    ],
-    [
-     "Makefile",
-     0.00021464242456732276
-    ]
-   ],
-   "commits7": 18
-  },
   {
    "name": "space-ragdoll",
    "desc": "Roblox arena PvP with physically simulated mechs (working name IRON SHIFT). Phase 0: workspace.",
    "title": "SPACE RAGDOLL",
    "lang": "Luau",
-   "pushed": "2026-12-30T19:26:39Z"
+   "pushed": "2027-01-02T15:27:46Z",
+   "langs": [
+    [
+     "Luau",
+     0.6155757097791799
+    ],
+    [
+     "Python",
+     0.3688781545741325
+    ],
+    [
+     "Shell",
+     0.009197555205047319
+    ],
+    [
+     "PowerShell",
+     0.006348580441640378
+    ]
+   ],
+   "commits7": 51
+  },
+  {
+   "name": "Satya-IPL",
+   "desc": "",
+   "title": "SATYA IPL",
+   "lang": "JavaScript",
+   "pushed": "2027-01-02T10:20:35Z"
   },
   {
    "name": "67-nights-in-the-forest",
@@ -60,11 +52,11 @@
   "title": "SPACE RAGDOLL",
   "desc": "Roblox arena PvP with physically simulated mechs (working name IRON SHIFT). Phase 0: workspace.",
   "lang": "Luau",
-  "pushed": "2026-12-30T19:26:39Z",
+  "pushed": "2027-01-02T15:27:46Z",
   "stars": 0,
   "langs": [
    "Luau",
-   "PowerShell",
+   "Python",
    "Shell"
   ]
  }
